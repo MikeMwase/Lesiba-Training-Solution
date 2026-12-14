@@ -1,6 +1,7 @@
 using Lesiba.TrainingSolution.Data;
 using Lesiba.TrainingSolution.Models;
 using Lesiba.TrainingSolution.Services;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -33,10 +34,26 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 
+// MonsterASP terminates HTTPS at its reverse proxy. Honour the original scheme
+// so HTTPS redirection and secure authentication cookies use the browser scheme.
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders =
+        ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+
+    // The hosting proxy address is not fixed in this deployment.
+    // Restrict this to the hosting proxy IP if MonsterASP publishes one.
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IFileStorageService, LocalFileStorageService>();
 
 var app = builder.Build();
+
+// Must run before HTTPS redirection, authentication, and other middleware.
+app.UseForwardedHeaders();
 
 if (!app.Environment.IsDevelopment())
 {
@@ -44,7 +61,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-// This must run inside the exception handler so it can log exceptions before they are rendered safely.
+// Logs unexpected errors without exposing exception details to public visitors.
 app.UseMiddleware<ProductionErrorLoggingMiddleware>();
 
 app.UseHttpsRedirection();
@@ -55,7 +72,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
 
-// Migrations are applied manually; this only seeds roles and staff accounts.
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
@@ -73,7 +89,7 @@ using (var scope = app.Services.CreateScope())
     catch (Exception ex) when (!app.Environment.IsDevelopment())
     {
         // Keep the public website running if the database is unavailable.
-        app.Logger.LogError(ex, "Database seeding failed.");
+        app.Logger.LogError(ex, "Database initialization failed.");
     }
 }
 
