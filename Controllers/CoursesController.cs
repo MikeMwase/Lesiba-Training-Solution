@@ -27,6 +27,49 @@ public class CoursesController(LesibaDbContext db) : Controller
             .OrderBy(x => x.Title)
             .ToListAsync());
 
+    public async Task<IActionResult> Details(int id)
+    {
+        var course = await db.Courses.AsNoTracking()
+            .Include(x => x.Category)
+            .Include(x => x.Assessors)
+            .Include(x => x.Modules)
+            .FirstOrDefaultAsync(x => x.Id == id);
+        return course is null ? NotFound() : View(course);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var course = await db.Courses.AsNoTracking()
+            .Include(x => x.Category)
+            .Include(x => x.StudentEnrollments)
+            .FirstOrDefaultAsync(x => x.Id == id);
+        return course is null ? NotFound() : View(course);
+    }
+
+    [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var course = await db.Courses
+            .Include(x => x.Assessors)
+            .Include(x => x.StudentEnrollments)
+            .Include(x => x.Modules)
+            .FirstOrDefaultAsync(x => x.Id == id);
+        if (course is null) return NotFound();
+
+        if (course.StudentEnrollments.Count > 0)
+        {
+            TempData["Error"] = "This course cannot be deleted because learners are enrolled. Deactivate it instead.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        course.Assessors.Clear();
+        db.Courses.Remove(course);
+        await db.SaveChangesAsync();
+        TempData["Success"] = "Course deleted successfully.";
+        return RedirectToAction(nameof(Index));
+    }
+
     public async Task<IActionResult> Create()
     {
         await LoadFormDataAsync();
