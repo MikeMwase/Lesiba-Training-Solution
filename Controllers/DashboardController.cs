@@ -14,7 +14,7 @@ public class DashboardController(LesibaDbContext db) : Controller
         ViewBag.AssessorCount = await db.Assessors.CountAsync();
         ViewBag.CourseCount = await db.Courses.CountAsync();
         ViewBag.PendingDocuments = await db.LearnerDocuments.CountAsync(x => !x.IsVerified);
-        ViewBag.RecentLearners = await db.Learners.OrderByDescending(x => x.DateRegistered).Take(8).ToListAsync();
+        ViewBag.RecentLearners = await db.Learners.OrderByDescending(x => x.DateCreated).Take(8).ToListAsync();
         return View();
     }
 }
