@@ -1,0 +1,20 @@
+@model Assessor
+@{
+    ViewData["Title"] = "Delete assessor";
+}
+<div class="container section-pad">
+    <p class="eyebrow">ASSESSOR MANAGEMENT</p>
+    <h1>Delete assessor</h1>
+    <div class="alert alert-warning">Are you sure you want to delete this assessor? Their uploaded documents will also be deleted. This action cannot be undone.</div>
+    <div class="card border-0 shadow-sm"><div class="card-body">
+        <h5>@Model.FullName</h5>
+        <p class="mb-1">Registration number: @Model.RegistrationNumber</p>
+        <p class="mb-1">Email: @Model.EmailAddress</p>
+        <p>Assigned courses: @Model.Courses.Count</p>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Confirm delete</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div></div>
+</div>
