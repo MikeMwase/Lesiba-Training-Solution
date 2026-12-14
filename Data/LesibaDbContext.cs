@@ -22,6 +22,7 @@ public class LesibaDbContext(DbContextOptions<LesibaDbContext> options):Identity
   b.Entity<Learner>().HasIndex(x=>x.RegistrationNumber).IsUnique();
   b.Entity<Learner>().HasIndex(x=>x.IdentificationNumber).IsUnique();
   b.Entity<Assessor>().HasIndex(x=>x.RegistrationNumber).IsUnique();
+  b.Entity<Assessor>().HasOne<LesibaUser>().WithMany().HasForeignKey(x=>x.UserId).OnDelete(DeleteBehavior.SetNull);
   b.Entity<Course>().HasIndex(x=>x.SaqaId).IsUnique();
   b.Entity<CourseCategory>().HasIndex(x=>x.Name).IsUnique();
   b.Entity<Course>().HasOne(x=>x.Category).WithMany(x=>x.Courses).HasForeignKey(x=>x.CourseCategoryId).OnDelete(DeleteBehavior.Restrict);
