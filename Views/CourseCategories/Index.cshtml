@@ -1,0 +1,3 @@
+@model IEnumerable<CourseCategory>
+@{ ViewData["Title"] = "Course categories"; }
+<div class="container section-pad"><div class="d-flex justify-content-between align-items-center mb-4"><div><p class="eyebrow">COURSE SETUP</p><h1>Course categories</h1></div><a asp-action="Create" class="btn btn-gold">Add category</a></div><div class="card border-0 shadow-sm"><table class="table mb-0"><thead><tr><th>Category</th><th>Courses</th></tr></thead><tbody>@foreach(var c in Model){<tr><td>@c.Name</td><td>@c.Courses.Count</td></tr>}@if(!Model.Any()){<tr><td colspan="2" class="text-center text-muted p-4">No categories added yet.</td></tr>}</tbody></table></div></div>
