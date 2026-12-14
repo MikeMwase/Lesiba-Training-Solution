@@ -1,0 +1,10 @@
+@model Assessor
+@{ ViewData["Title"] = "Add assessor"; }
+<div class="container section-pad"><p class="eyebrow">ASSESSOR MANAGEMENT</p><h1>Add assessor</h1><form asp-action="Create" method="post" class="card border-0 shadow-sm mt-4"><div class="card-body p-4"><div asp-validation-summary="ModelOnly" class="text-danger"></div><div class="row g-3">
+<div class="col-md-6"><label asp-for="FirstName" class="form-label"></label><input asp-for="FirstName" class="form-control"/><span asp-validation-for="FirstName" class="text-danger"></span></div>
+<div class="col-md-6"><label asp-for="LastName" class="form-label"></label><input asp-for="LastName" class="form-control"/><span asp-validation-for="LastName" class="text-danger"></span></div>
+<div class="col-md-6"><label asp-for="RegistrationNumber" class="form-label"></label><input asp-for="RegistrationNumber" class="form-control"/><span asp-validation-for="RegistrationNumber" class="text-danger"></span></div>
+<div class="col-md-6"><label asp-for="ContactNumber" class="form-label"></label><input asp-for="ContactNumber" class="form-control"/></div>
+<div class="col-md-6"><label asp-for="EmailAddress" class="form-label"></label><input asp-for="EmailAddress" class="form-control"/></div>
+<div class="col-12"><label class="form-label">Assigned courses</label><select name="courseIds" asp-items="@(new MultiSelectList((IEnumerable<Course>)ViewBag.Courses, "Id", "Title"))" class="form-select" multiple></select><small class="text-muted">Hold Ctrl to select more than one course.</small></div></div></div><div class="card-footer bg-white"><button class="btn btn-gold">Save assessor</button> <a asp-action="Index" class="btn btn-link">Cancel</a></div></form></div>
+@using Microsoft.AspNetCore.Mvc.Rendering
