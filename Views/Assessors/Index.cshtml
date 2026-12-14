@@ -8,7 +8,7 @@
     <div class="card border-0 shadow-sm">
         <div class="table-responsive">
             <table class="table align-middle mb-0">
-                <thead><tr><th>Name</th><th>Registration number</th><th>Email</th><th>Contact</th><th>Courses</th><th>Documents</th><th></th></tr></thead>
+                <thead><tr><th>Name</th><th>Registration number</th><th>Email</th><th>Contact</th><th>Courses</th><th>Documents</th><th class="text-end">Actions</th></tr></thead>
                 <tbody>
                 @foreach (var a in Model)
                 {
@@ -22,6 +22,7 @@
                         <td class="text-nowrap">
                             <a asp-action="Details" asp-route-id="@a.Id" class="btn btn-sm btn-outline-primary">Documents</a>
                             <a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@a.Id" class="btn btn-sm btn-outline-danger">Delete</a>
                         </td>
                     </tr>
                 }
