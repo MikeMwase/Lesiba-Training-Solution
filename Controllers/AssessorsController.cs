@@ -12,12 +12,16 @@ public class AssessorsController(LesibaDbContext db) : Controller
     public async Task<IActionResult> Index() =>
         View(await db.Assessors.AsNoTracking().Include(x => x.Courses).OrderBy(x => x.LastName).ToListAsync());
 
-    public IActionResult Create() => View(new Assessor());
+    public async Task<IActionResult> Create()
+    {
+        ViewBag.Courses = await db.Courses.AsNoTracking().OrderBy(x => x.Title).ToListAsync();
+        return View(new Assessor());
+    }
 
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Assessor model, int[] courseIds)
     {
-        if (!ModelState.IsValid) return View(model);
+        if (!ModelState.IsValid)\n        {\n            ViewBag.Courses = await db.Courses.AsNoTracking().OrderBy(x => x.Title).ToListAsync();\n            return View(model);\n        }
         if (await db.Assessors.AnyAsync(x => x.RegistrationNumber == model.RegistrationNumber))
         {
             ModelState.AddModelError(nameof(model.RegistrationNumber), "That assessor registration number already exists.");
@@ -33,7 +37,7 @@ public class AssessorsController(LesibaDbContext db) : Controller
     {
         var model = await db.Assessors.Include(x => x.Courses).FirstOrDefaultAsync(x => x.Id == id);
         if (model is null) return NotFound();
-        ViewBag.SelectedCourseIds = model.Courses.Select(x => x.Id).ToArray();
+        ViewBag.SelectedCourseIds = model.Courses.Select(x => x.Id).ToArray();\n        ViewBag.Courses = await db.Courses.AsNoTracking().OrderBy(x => x.Title).ToListAsync();
         return View(model);
     }
 
