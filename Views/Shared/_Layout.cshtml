@@ -20,6 +20,7 @@
 <li class="nav-item"><a class="nav-link" href="/#programmes">Programmes</a></li>
 @if (User.Identity?.IsAuthenticated == true) {
 <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">LMIS Dashboard</a></li>
+<li class="nav-item"><a class="nav-link" asp-controller="Learners" asp-action="Index">Learners</a></li>
 <li class="nav-item"><form asp-controller="Account" asp-action="Logout" method="post"><button class="btn btn-outline-light btn-sm ms-lg-2">Sign out</button></form></li>
 } else {
 <li class="nav-item"><a class="btn btn-gold btn-sm ms-lg-2" asp-controller="Account" asp-action="Login">Staff Login</a></li>
