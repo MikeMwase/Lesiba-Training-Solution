@@ -1,0 +1,3 @@
+using System.ComponentModel;
+namespace Lesiba.TrainingSolution.Models.Enums;
+public enum QualificationLevel{[Description("Below Grade 12 (NQF 1 - 3)")]BelowMatric,[Description("National Senior Certificate / Matric / N3 (NQF 4)")]Matric,[Description("Higher Certificate / N4 (NQF 5)")]HigherCertificate,[Description("National Diploma / Advanced Certificate / N6 (NQF 6)")]Diploma,[Description("Bachelor's Degree / Advanced Diploma (NQF 7)")]Bachelors,[Description("Honours Degree / Postgrad Diploma (NQF 8)")]Honours,[Description("Master's Degree (NQF 9)")]Masters,[Description("Doctoral Degree / PhD (NQF 10)")]Doctorate}
