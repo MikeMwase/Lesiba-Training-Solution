@@ -40,7 +40,6 @@ public class Learner
  [StringLength(30)] public string? FunderContactNumber { get; set; }
  [StringLength(100)] public string? ProgrammeDuration { get; set; }
  [StringLength(100)] public string? PossibleStartDate { get; set; }
- public DateTime DateRegistered { get => DateCreated; set => DateCreated = value; }
  public string? CreatedByUserId { get; set; }
  public string FullName => $"{FirstNames} {Surname}";
 }
