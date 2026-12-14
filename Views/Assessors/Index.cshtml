@@ -1,0 +1,6 @@
+@model IEnumerable<Assessor>
+@{ ViewData["Title"] = "Assessors"; }
+<div class="container section-pad"><div class="d-flex justify-content-between align-items-center mb-4"><div><p class="eyebrow">ASSESSOR MANAGEMENT</p><h1>Assessors</h1></div><a asp-action="Create" class="btn btn-gold">Add assessor</a></div>
+<div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Name</th><th>Registration number</th><th>Email</th><th>Contact</th><th>Courses</th><th></th></tr></thead><tbody>
+@foreach(var a in Model){<tr><td>@a.FullName</td><td>@a.RegistrationNumber</td><td>@a.EmailAddress</td><td>@a.ContactNumber</td><td>@string.Join(", ", a.Courses.Select(c=>c.Title))</td><td><a asp-action="Edit" asp-route-id="@a.Id">Edit</a></td></tr>}
+@if(!Model.Any()){<tr><td colspan="6" class="text-center text-muted p-4">No assessors registered yet.</td></tr>}</tbody></table></div></div></div>
