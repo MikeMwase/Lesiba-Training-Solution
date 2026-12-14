@@ -1,0 +1,3 @@
+using System.ComponentModel.DataAnnotations;
+namespace Lesiba.TrainingSolution.Models;
+public class GrantProgramme{public int Id{get;set;}[Required,StringLength(250)]public string Name{get;set;}=string.Empty;[Required,StringLength(50)]public string ProgramType{get;set;}="Other";public bool IsActive{get;set;}=true;[StringLength(150)]public string? AccreditationBody{get;set;}[StringLength(50)]public string? SaqaId{get;set;}[StringLength(50)]public string? NqfLevel{get;set;}public int GovernmentGrantId{get;set;}public GovernmentGrant GovernmentGrant{get;set;}=null!;public ICollection<StudentGrantProgramme> StudentLinks{get;set;}=new List<StudentGrantProgramme>();}
