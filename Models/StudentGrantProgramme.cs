@@ -1,0 +1,2 @@
+namespace Lesiba.TrainingSolution.Models;
+public class StudentGrantProgramme{public int LearnerId{get;set;}public Learner Learner{get;set;}=null!;public int GrantProgrammeId{get;set;}public GrantProgramme GrantProgramme{get;set;}=null!;}
