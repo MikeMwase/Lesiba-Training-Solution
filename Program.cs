@@ -52,12 +52,26 @@ app.UseAuthorization();
 
 app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
 
+// Migrations are applied manually; this only seeds roles and staff accounts.
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
-    var db = services.GetRequiredService<LesibaDbContext>();
-    // Apply reviewed EF Core migrations before enabling database-backed role seeding.
-    // No automatic production migration is performed at startup.
+
+    try
+    {
+        await DbInitializer.InitializeAsync(
+            services.GetRequiredService<LesibaDbContext>(),
+            services.GetRequiredService<UserManager<LesibaUser>>(),
+            services.GetRequiredService<RoleManager<IdentityRole>>(),
+            app.Configuration,
+            app.Logger,
+            app.Environment.IsDevelopment());
+    }
+    catch (Exception ex) when (!app.Environment.IsDevelopment())
+    {
+        // Keep the public website running if the database is unavailable.
+        app.Logger.LogError(ex, "Database seeding failed.");
+    }
 }
 
 app.Run();

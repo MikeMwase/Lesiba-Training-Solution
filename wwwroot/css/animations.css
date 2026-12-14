@@ -1,0 +1,73 @@
+﻿/* Scroll progress and shrinking navbar */
+.scroll-progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 3px;
+    width: 100%;
+    z-index: 2;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg,#1f7a45,#2560b8,#e5b73b,#c4223a,#7b2a93)
+}
+
+.lesiba-logo {
+    transition: width .3s var(--ease),height .3s var(--ease)
+}
+
+.site-header.scrolled .lesiba-nav {
+    padding: .4rem 0
+}
+
+.site-header.scrolled .lesiba-logo {
+    width: 44px;
+    height: 44px
+}
+
+/* Hero slides */
+.hero-slides .carousel-item {
+    min-height: 280px;
+    padding: 2.25rem 2rem 3.5rem;
+    border-radius: 1rem;
+    background: #fff;
+    color: #172b3c;
+    border-top: 8px solid var(--accent)
+}
+
+.hero-slides h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent)
+}
+
+.hero-slides p {
+    line-height: 1.8;
+    margin: 1rem 0 0
+}
+
+.hero-slides .carousel-indicators {
+    margin-bottom: 1rem
+}
+
+    .hero-slides .carousel-indicators button {
+        background: #10243a
+    }
+
+/* Headline accent shimmer */
+.hero-section h1 span {
+    background: linear-gradient(90deg,#e5c36e 35%,#fff3cc 50%,#e5c36e 65%) 0 0/250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 5s linear infinite
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 100% 0
+    }
+
+    to {
+        background-position: -150% 0
+    }
+}
