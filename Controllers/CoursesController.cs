@@ -39,6 +39,9 @@ public class CoursesController(LesibaDbContext db) : Controller
         if (!await db.CourseCategories.AnyAsync(x => x.Id == model.CourseCategoryId))
             ModelState.AddModelError(nameof(model.CourseCategoryId), "Select a valid course category.");
 
+        if (await db.Courses.AnyAsync(x => x.SaqaId == model.SaqaId))
+            ModelState.AddModelError(nameof(model.SaqaId), "A course with this SAQA ID already exists.");
+
         if (!ModelState.IsValid)
         {
             await LoadFormDataAsync(model.CourseCategoryId);
@@ -47,6 +50,7 @@ public class CoursesController(LesibaDbContext db) : Controller
 
         db.Courses.Add(model);
         await db.SaveChangesAsync();
+        TempData["Success"] = "Course saved successfully.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -67,6 +71,9 @@ public class CoursesController(LesibaDbContext db) : Controller
         if (!await db.CourseCategories.AnyAsync(x => x.Id == model.CourseCategoryId))
             ModelState.AddModelError(nameof(model.CourseCategoryId), "Select a valid course category.");
 
+        if (await db.Courses.AnyAsync(x => x.SaqaId == model.SaqaId && x.Id != model.Id))
+            ModelState.AddModelError(nameof(model.SaqaId), "Another course already uses this SAQA ID.");
+
         if (!ModelState.IsValid)
         {
             await LoadFormDataAsync(model.CourseCategoryId);
@@ -75,6 +82,7 @@ public class CoursesController(LesibaDbContext db) : Controller
 
         db.Entry(model).State = EntityState.Modified;
         await db.SaveChangesAsync();
+        TempData["Success"] = "Course changes saved successfully.";
         return RedirectToAction(nameof(Index));
     }
 }
