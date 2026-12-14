@@ -25,6 +25,8 @@ public class AssessorsController(LesibaDbContext db) : Controller
         if (await db.Assessors.AnyAsync(x => x.RegistrationNumber == model.RegistrationNumber))
         {
             ModelState.AddModelError(nameof(model.RegistrationNumber), "That assessor registration number already exists.");
+            ViewBag.Courses = await db.Courses.AsNoTracking().OrderBy(x => x.Title).ToListAsync();
+            ViewBag.SelectedCourseIds = courseIds;
             return View(model);
         }
         model.Courses = await db.Courses.Where(x => courseIds.Contains(x.Id)).ToListAsync();
@@ -45,7 +47,12 @@ public class AssessorsController(LesibaDbContext db) : Controller
     public async Task<IActionResult> Edit(int id, Assessor model, int[] courseIds)
     {
         if (id != model.Id) return BadRequest();
-        if (!ModelState.IsValid) return View(model);
+        if (!ModelState.IsValid)
+        {
+            ViewBag.Courses = await db.Courses.AsNoTracking().OrderBy(x => x.Title).ToListAsync();
+            ViewBag.SelectedCourseIds = courseIds;
+            return View(model);
+        }
         var existing = await db.Assessors.Include(x => x.Courses).FirstOrDefaultAsync(x => x.Id == id);
         if (existing is null) return NotFound();
         if (await db.Assessors.AnyAsync(x => x.Id != id && x.RegistrationNumber == model.RegistrationNumber))
