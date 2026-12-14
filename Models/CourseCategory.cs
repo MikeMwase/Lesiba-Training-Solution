@@ -1,0 +1,3 @@
+using System.ComponentModel.DataAnnotations;
+namespace Lesiba.TrainingSolution.Models;
+public class CourseCategory{public int Id{get;set;}[Required,StringLength(120),Display(Name="Category Name")]public string Name{get;set;}=string.Empty;public byte[]? CoverImage{get;set;}[StringLength(100)]public string? CoverImageContentType{get;set;}public ICollection<Course> Courses{get;set;}=new List<Course>();}
