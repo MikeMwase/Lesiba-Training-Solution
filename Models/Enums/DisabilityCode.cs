@@ -1,0 +1,3 @@
+using System.ComponentModel;
+namespace Lesiba.TrainingSolution.Models.Enums;
+public enum DisabilityCode{[Description("None")]None,[Description("Sight Difficulty")]Sight=1,[Description("Hearing Difficulty")]Hearing=2,[Description("Communication")]Communication=3,[Description("Physical")]Physical=4,[Description("Intellectual")]Intellectual=5,[Description("Emotional")]Emotional=6,[Description("Multiple Difficulties")]Multiple=7}
