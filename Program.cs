@@ -1,7 +1,6 @@
 using Lesiba.TrainingSolution.Data;
 using Lesiba.TrainingSolution.Models;
 using Lesiba.TrainingSolution.Services;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -56,9 +55,8 @@ using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
     var db = services.GetRequiredService<LesibaDbContext>();
-    var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-    await RoleSeeder.SeedAsync(roleManager);
-    // Database schema is created through reviewed EF Core migrations; no automatic production migration.
+    // Apply reviewed EF Core migrations before enabling database-backed role seeding.
+    // No automatic production migration is performed at startup.
 }
 
 app.Run();
