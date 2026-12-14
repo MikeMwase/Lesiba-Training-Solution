@@ -44,6 +44,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// This must run inside the exception handler so it can log exceptions before they are rendered safely.
+app.UseMiddleware<ProductionErrorLoggingMiddleware>();
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
