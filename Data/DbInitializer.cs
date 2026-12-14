@@ -1,5 +1,6 @@
 using Lesiba.TrainingSolution.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -36,6 +37,11 @@ public static class DbInitializer
         ILogger logger,
         bool isDevelopment = false)
     {
+        // Apply pending schema migrations before creating roles and staff accounts.
+        logger.LogInformation("Applying pending database migrations.");
+        await context.Database.MigrateAsync();
+        logger.LogInformation("Database migrations completed.");
+
         var failures = new List<string>();
 
         async Task Step(string name, Func<Task> action)
@@ -65,7 +71,7 @@ public static class DbInitializer
                 account.Password));
         }
 
-        if (failures.Count > 0 && isDevelopment)
+        if (failures.Count > 0)
         {
             throw new InvalidOperationException(
                 "Seeding failed for: " + string.Join(", ", failures) + ". See the log for details.");
