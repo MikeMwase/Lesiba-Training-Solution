@@ -1,6 +1,7 @@
 using Lesiba.TrainingSolution.Data;
 using Lesiba.TrainingSolution.Models;
 using Lesiba.TrainingSolution.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
