@@ -108,6 +108,35 @@ public class AssessorsController(LesibaDbContext db, IFileStorageService storage
         return RedirectToAction(nameof(Details), new { id });
     }
 
+    [HttpGet]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var assessor = await db.Assessors.AsNoTracking()
+            .Include(x => x.Courses)
+            .Include(x => x.Documents)
+            .FirstOrDefaultAsync(x => x.Id == id);
+        return assessor is null ? NotFound() : View(assessor);
+    }
+
+    [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var assessor = await db.Assessors
+            .Include(x => x.Documents)
+            .FirstOrDefaultAsync(x => x.Id == id);
+        if (assessor is null) return NotFound();
+
+        var paths = assessor.Documents.Select(x => storage.GetPath(x.StoredFileName)).ToList();
+        db.Assessors.Remove(assessor);
+        await db.SaveChangesAsync();
+
+        foreach (var path in paths)
+            if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+
+        TempData["Success"] = "Assessor record deleted successfully.";
+        return RedirectToAction(nameof(Index));
+    }
+
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> UploadDocument(int id, IFormFile? file, string? documentType)
     {
