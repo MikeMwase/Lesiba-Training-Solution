@@ -34,6 +34,11 @@
                         <li class="nav-item nav-divider"></li>
                         <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">LMIS Dashboard</a></li>
                         <li class="nav-item"><a class="nav-link" asp-controller="Learners" asp-action="Index">Learners</a></li>
+                        @if (User.IsInRole("System Administrator") || User.IsInRole("Training Manager") || User.IsInRole("Learner Administrator") || User.IsInRole("Assessor"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Assessors" asp-action="Index">Assessors</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Courses" asp-action="Index">Courses</a></li>
+                        }
                         <li class="nav-item"><form asp-controller="Account" asp-action="Logout" method="post" class="ms-lg-2"><button class="btn btn-outline-dark btn-sm">Sign out</button></form></li>
                     }
                     else
