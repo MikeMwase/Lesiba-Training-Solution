@@ -94,12 +94,9 @@ public static class DbInitializer
 
         if (user is null)
         {
-            // A password must be supplied securely before a new account can be created.
+            // No password configured: leave this account uncreated until a secure password is supplied.
             if (string.IsNullOrWhiteSpace(password))
-            {
-                throw new InvalidOperationException(
-                    $"No password configured for {email}. Set SeedPasswords:{GetPasswordKey(email)} in secure configuration.");
-            }
+                return;
 
             user = new LesibaUser
             {
@@ -116,15 +113,6 @@ public static class DbInitializer
         if (!await userManager.IsInRoleAsync(user, role))
             EnsureSucceeded(await userManager.AddToRoleAsync(user, role), $"Add {email} to {role}");
     }
-
-    private static string GetPasswordKey(string email) => email switch
-    {
-        "admin@lesiba.co.za" => "Admin",
-        "staff@lesiba.co.za" => "TrainingManager",
-        "reception@lesiba.co.za" => "LearnerAdministrator",
-        "sarah.jenkins@lesiba.co.za" => "Assessor",
-        _ => "Unknown"
-    };
 
     private static void EnsureSucceeded(IdentityResult result, string action)
     {
