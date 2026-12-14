@@ -1,0 +1,6 @@
+@model IEnumerable<Course>
+@{ ViewData["Title"] = "Courses"; }
+<div class="container section-pad"><div class="d-flex justify-content-between align-items-center mb-4"><div><p class="eyebrow">COURSE MANAGEMENT</p><h1>Courses</h1></div><div><a asp-controller="CourseCategories" asp-action="Index" class="btn btn-outline-secondary">Manage categories</a> <a asp-action="Create" class="btn btn-gold">Add course</a></div></div>
+<div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Course</th><th>SAQA ID</th><th>NQF</th><th>Category</th><th>Programme type</th><th>Fee</th><th></th></tr></thead><tbody>
+@foreach(var c in Model){<tr><td>@c.Title</td><td>@c.SaqaId</td><td>@c.NqfLevel</td><td>@c.Category?.Name</td><td>@c.ProgramType</td><td>@c.Price.ToString("C")</td><td><a asp-action="Edit" asp-route-id="@c.Id">Edit</a></td></tr>}
+@if(!Model.Any()){<tr><td colspan="7" class="text-center text-muted p-4">No courses have been added yet.</td></tr>}</tbody></table></div></div></div>
