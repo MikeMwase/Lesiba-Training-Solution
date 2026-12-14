@@ -1,0 +1,4 @@
+using System.ComponentModel.DataAnnotations;
+using Lesiba.TrainingSolution.Models.Enums;
+namespace Lesiba.TrainingSolution.Models;
+public class WorkplacePlacement{public int Id{get;set;}[Required,StringLength(180)]public string HostEmployerName{get;set;}=string.Empty;[Required,StringLength(50)]public string CompanyVatNumber{get;set;}=string.Empty;[Required,StringLength(500)]public string PlacementPhysicalAddress{get;set;}=string.Empty;[Required]public ProvinceCode Province{get;set;}[Required,StringLength(150)]public string MentorName{get;set;}=string.Empty;[Required,StringLength(100)]public string MentorJobTitle{get;set;}=string.Empty;[Required,EmailAddress,StringLength(180)]public string MentorEmail{get;set;}=string.Empty;[Required,Phone,StringLength(30)]public string MentorCell{get;set;}=string.Empty;public ICollection<Learner> Learners{get;set;}=new List<Learner>();}
