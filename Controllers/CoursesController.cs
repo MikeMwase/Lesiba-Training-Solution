@@ -10,18 +10,26 @@ namespace Lesiba.TrainingSolution.Controllers;
 [Authorize(Roles = "System Administrator,Training Manager,Learner Administrator,Assessor")]
 public class CoursesController(LesibaDbContext db) : Controller
 {
-    private async Task LoadCategories(int? selected = null)
+    private async Task LoadFormDataAsync(int? selected = null)
     {
-        ViewBag.Categories = new SelectList(await db.CourseCategories.AsNoTracking().OrderBy(x => x.Name).ToListAsync(), "Id", "Name", selected);
+        var categories = await db.CourseCategories.AsNoTracking()
+            .OrderBy(x => x.Name)
+            .ToListAsync();
+
+        ViewBag.Categories = new SelectList(categories, "Id", "Name", selected);
+        ViewBag.NoCategories = categories.Count == 0;
     }
 
     public async Task<IActionResult> Index() =>
-        View(await db.Courses.AsNoTracking().Include(x => x.Category).Include(x => x.Assessors).OrderBy(x => x.Title).ToListAsync());
+        View(await db.Courses.AsNoTracking()
+            .Include(x => x.Category)
+            .Include(x => x.Assessors)
+            .OrderBy(x => x.Title)
+            .ToListAsync());
 
     public async Task<IActionResult> Create()
     {
-        await LoadCategories();
-        ViewBag.NoCategories = !await db.CourseCategories.AnyAsync();
+        await LoadFormDataAsync();
         return View(new Course());
     }
 
@@ -30,7 +38,13 @@ public class CoursesController(LesibaDbContext db) : Controller
     {
         if (!await db.CourseCategories.AnyAsync(x => x.Id == model.CourseCategoryId))
             ModelState.AddModelError(nameof(model.CourseCategoryId), "Select a valid course category.");
-        if (!ModelState.IsValid) { await LoadCategories(model.CourseCategoryId); return View(model); }
+
+        if (!ModelState.IsValid)
+        {
+            await LoadFormDataAsync(model.CourseCategoryId);
+            return View(model);
+        }
+
         db.Courses.Add(model);
         await db.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
@@ -40,7 +54,8 @@ public class CoursesController(LesibaDbContext db) : Controller
     {
         var model = await db.Courses.FindAsync(id);
         if (model is null) return NotFound();
-        await LoadCategories(model.CourseCategoryId);
+
+        await LoadFormDataAsync(model.CourseCategoryId);
         return View(model);
     }
 
@@ -48,9 +63,16 @@ public class CoursesController(LesibaDbContext db) : Controller
     public async Task<IActionResult> Edit(int id, Course model)
     {
         if (id != model.Id) return BadRequest();
+
         if (!await db.CourseCategories.AnyAsync(x => x.Id == model.CourseCategoryId))
             ModelState.AddModelError(nameof(model.CourseCategoryId), "Select a valid course category.");
-        if (!ModelState.IsValid) { await LoadCategories(model.CourseCategoryId); return View(model); }
+
+        if (!ModelState.IsValid)
+        {
+            await LoadFormDataAsync(model.CourseCategoryId);
+            return View(model);
+        }
+
         db.Entry(model).State = EntityState.Modified;
         await db.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
