@@ -1,0 +1,9 @@
+@model CourseCategory
+@{ ViewData["Title"] = "Delete category"; }
+<div class="container section-pad"><p class="eyebrow">COURSE SETUP</p><h1>Delete category</h1>
+@if (Model.Courses.Count > 0) { <div class="alert alert-warning">This category is assigned to @Model.Courses.Count course(s). It cannot be deleted until those courses are reassigned or removed.</div> }
+else { <div class="alert alert-warning">Are you sure you want to delete the category <strong>@Model.Name</strong>?</div> }
+<div class="card border-0 shadow-sm"><div class="card-body">
+@if (Model.Courses.Count == 0) { <form asp-action="Delete" method="post"><input type="hidden" asp-for="Id" /><button type="submit" class="btn btn-danger">Confirm delete</button> <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></form> }
+else { <a asp-action="Index" class="btn btn-outline-secondary">Back to categories</a> }
+</div></div></div>
