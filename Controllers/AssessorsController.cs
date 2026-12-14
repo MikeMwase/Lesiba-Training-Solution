@@ -23,6 +23,7 @@ public class AssessorsController(LesibaDbContext db, IFileStorageService storage
     public async Task<IActionResult> Index() =>
         View(await db.Assessors.AsNoTracking()
             .Include(x => x.Courses)
+            .Include(x => x.Documents)
             .OrderBy(x => x.LastName)
             .ThenBy(x => x.FirstName)
             .ToListAsync());
