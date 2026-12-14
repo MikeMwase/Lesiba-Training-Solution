@@ -1,4 +1,4 @@
-﻿using Lesiba.TrainingSolution.Models;
+using Lesiba.TrainingSolution.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -19,6 +19,16 @@ public static class DbInitializer
         "Reporting Officer"
     ];
 
+    // Only the four approved Lesiba accounts are seeded.
+    // Passwords are supplied through User Secrets locally or hosting environment settings.
+    private static readonly (string Key, string Email, string FullName, string Role)[] StaffAccounts =
+    [
+        ("Admin", "admin@lesiba.co.za", "Lesiba Administrator", AdminRole),
+        ("TrainingManager", "staff@lesiba.co.za", "Training Manager", "Training Manager"),
+        ("LearnerAdministrator", "reception@lesiba.co.za", "Learner Administrator", "Learner Administrator"),
+        ("Assessor", "sarah.jenkins@lesiba.co.za", "Sarah Jenkins", "Assessor")
+    ];
+
     public static async Task InitializeAsync(
         LesibaDbContext context,
         UserManager<LesibaUser> userManager,
@@ -29,7 +39,6 @@ public static class DbInitializer
     {
         var failures = new List<string>();
 
-        // Each step runs on its own, so one failure doesn't stop the rest.
         async Task Step(string name, Func<Task> action)
         {
             try
@@ -47,15 +56,14 @@ public static class DbInitializer
 
         await Step("Roles", () => SeedRolesAsync(roleManager));
 
-        // First administrator, from user secrets or hosting settings
-        await Step("Administrator", () => SeedUserAsync(
-            userManager, configuration.GetSection("SeedAdmin"), AdminRole));
-
-        // Optional extra staff: SeedUsers:0:Email, SeedUsers:0:Password, SeedUsers:0:Role ...
-        foreach (var section in configuration.GetSection("SeedUsers").GetChildren())
+        foreach (var account in StaffAccounts)
         {
-            await Step($"Staff user {section.Key}", () => SeedUserAsync(
-                userManager, section, section["Role"]));
+            await Step($"Account {account.Email}", () => SeedUserAsync(
+                userManager,
+                account.Email,
+                account.FullName,
+                account.Role,
+                configuration[$"SeedPasswords:{account.Key}"]));
         }
 
         if (failures.Count > 0 && isDevelopment)
@@ -74,40 +82,49 @@ public static class DbInitializer
         }
     }
 
-    // Creates the account if missing. Existing passwords are never reset.
+    // Creates an account if missing. Existing passwords are never reset.
     private static async Task SeedUserAsync(
-        UserManager<LesibaUser> userManager, IConfigurationSection settings, string? role)
+        UserManager<LesibaUser> userManager,
+        string email,
+        string fullName,
+        string role,
+        string? password)
     {
-        var email = settings["Email"];
-        var password = settings["Password"];
-
-        if (string.IsNullOrWhiteSpace(email))
-            return;
-
-        if (role is null || !Roles.Contains(role))
-            throw new InvalidOperationException($"Unknown or missing role for {email}.");
-
         var user = await userManager.FindByEmailAsync(email);
 
         if (user is null)
         {
-            // No password configured: nothing to create
+            // A password must be supplied securely before a new account can be created.
             if (string.IsNullOrWhiteSpace(password))
-                return;
+            {
+                throw new InvalidOperationException(
+                    $"No password configured for {email}. Set SeedPasswords:{GetPasswordKey(email)} in secure configuration.");
+            }
 
             user = new LesibaUser
             {
                 UserName = email,
                 Email = email,
                 EmailConfirmed = true,
-                FullName = settings["FullName"] ?? role
+                FullName = fullName,
+                IsActive = true
             };
+
             EnsureSucceeded(await userManager.CreateAsync(user, password), $"Create user {email}");
         }
 
         if (!await userManager.IsInRoleAsync(user, role))
             EnsureSucceeded(await userManager.AddToRoleAsync(user, role), $"Add {email} to {role}");
     }
+
+    private static string GetPasswordKey(string email) => email switch
+    {
+        "admin@lesiba.co.za" => "Admin",
+        "staff@lesiba.co.za" => "TrainingManager",
+        "reception@lesiba.co.za" => "LearnerAdministrator",
+        "sarah.jenkins@lesiba.co.za" => "Assessor",
+        _ => "Unknown"
+    };
 
     private static void EnsureSucceeded(IdentityResult result, string action)
     {
