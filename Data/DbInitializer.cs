@@ -19,14 +19,13 @@ public static class DbInitializer
         "Reporting Officer"
     ];
 
-    // Only the four approved Lesiba accounts are seeded.
-    // Passwords are supplied through User Secrets locally or hosting environment settings.
-    private static readonly (string Key, string Email, string FullName, string Role)[] StaffAccounts =
+    // These are initial account credentials. Change them after the first login.
+    private static readonly (string Email, string Password, string FullName, string Role)[] StaffAccounts =
     [
-        ("Admin", "admin@lesiba.co.za", "Lesiba Administrator", AdminRole),
-        ("TrainingManager", "staff@lesiba.co.za", "Training Manager", "Training Manager"),
-        ("LearnerAdministrator", "reception@lesiba.co.za", "Learner Administrator", "Learner Administrator"),
-        ("Assessor", "sarah.jenkins@lesiba.co.za", "Sarah Jenkins", "Assessor")
+        ("admin@lesiba.co.za", "AdminPass123!", "Lesiba Administrator", AdminRole),
+        ("staff@lesiba.co.za", "StaffPass123!", "Training Manager", "Training Manager"),
+        ("reception@lesiba.co.za", "ReceptionPass123!", "Learner Administrator", "Learner Administrator"),
+        ("sarah.jenkins@lesiba.co.za", "AssessorPass123!", "Sarah Jenkins", "Assessor")
     ];
 
     public static async Task InitializeAsync(
@@ -63,7 +62,7 @@ public static class DbInitializer
                 account.Email,
                 account.FullName,
                 account.Role,
-                configuration[$"SeedPasswords:{account.Key}"]));
+                account.Password));
         }
 
         if (failures.Count > 0 && isDevelopment)
@@ -94,10 +93,6 @@ public static class DbInitializer
 
         if (user is null)
         {
-            // No password configured: leave this account uncreated until a secure password is supplied.
-            if (string.IsNullOrWhiteSpace(password))
-                return;
-
             user = new LesibaUser
             {
                 UserName = email,
