@@ -38,6 +38,9 @@ builder.Services.AddScoped<IFileStorageService, LocalFileStorageService>();
 
 var app = builder.Build();
 
+// Capture unhandled exceptions before the production exception handler renders its safe error page.
+app.UseMiddleware<ProductionErrorLoggingMiddleware>();
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
