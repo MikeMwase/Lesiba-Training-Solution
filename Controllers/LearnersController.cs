@@ -67,6 +67,127 @@ public class LearnersController(LesibaDbContext db, IFileStorageService storage)
         return RedirectToAction(nameof(Details), new { id = model.Id });
     }
 
+
+    public async Task<IActionResult> Edit(int id)
+    {
+        var learner = await db.Learners
+            .Include(x => x.EnrolledCourses)
+            .FirstOrDefaultAsync(x => x.Id == id);
+
+        return learner is null ? NotFound() : View(learner);
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, Learner model)
+    {
+        if (id != model.Id) return BadRequest();
+
+        var learner = await db.Learners
+            .Include(x => x.EnrolledCourses)
+            .FirstOrDefaultAsync(x => x.Id == id);
+
+        if (learner is null) return NotFound();
+
+        if (await db.Learners.AnyAsync(x =>
+            x.Id != id && x.IdentificationNumber == model.IdentificationNumber))
+        {
+            ModelState.AddModelError(nameof(model.IdentificationNumber),
+                "Another learner already uses this identity number.");
+        }
+
+        if (!ModelState.IsValid)
+            return View(model);
+
+        learner.FirstNames = model.FirstNames;
+        learner.Surname = model.Surname;
+        learner.IdentificationNumber = model.IdentificationNumber;
+        learner.DateOfBirth = model.DateOfBirth;
+        learner.Gender = model.Gender;
+        learner.Equity = model.Equity;
+        learner.Citizenship = model.Citizenship;
+        learner.DisabilityStatus = model.DisabilityStatus;
+        learner.CurrentEmployment = model.CurrentEmployment;
+        learner.Email = model.Email;
+        learner.MobileNumber = model.MobileNumber;
+        learner.HomeAddress = model.HomeAddress;
+        learner.Province = model.Province;
+        learner.PostalCode = model.PostalCode;
+        learner.PaymentMethod = model.PaymentMethod;
+        learner.GrantProviderName = model.GrantProviderName;
+        learner.GrantReferenceNumber = model.GrantReferenceNumber;
+        learner.HighestQualification = model.HighestQualification;
+        learner.FieldOfStudy = model.FieldOfStudy;
+        learner.HasConsentedToPopiaDataSharing = model.HasConsentedToPopiaDataSharing;
+        learner.SelectedShortCourse = model.SelectedShortCourse;
+        learner.ReferredBy = model.ReferredBy;
+        learner.HowDidYouHearAboutUs = model.HowDidYouHearAboutUs;
+        learner.FunderOrganisation = model.FunderOrganisation;
+        learner.FunderPhysicalAddress = model.FunderPhysicalAddress;
+        learner.FunderContactPerson = model.FunderContactPerson;
+        learner.FunderContactNumber = model.FunderContactNumber;
+        learner.ProgrammeDuration = model.ProgrammeDuration;
+        learner.PossibleStartDate = model.PossibleStartDate;
+        learner.Status = model.Status;
+
+        await db.SaveChangesAsync();
+
+        db.AuditEntries.Add(new AuditEntry
+        {
+            UserId = User.Identity?.Name ?? "unknown",
+            Action = "Updated",
+            EntityName = "Learner",
+            EntityId = learner.Id.ToString()
+        });
+        await db.SaveChangesAsync();
+
+        TempData["Success"] = "Learner details updated successfully.";
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var learner = await db.Learners
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == id);
+
+        return learner is null ? NotFound() : View(learner);
+    }
+
+    [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var learner = await db.Learners
+            .Include(x => x.Documents)
+            .FirstOrDefaultAsync(x => x.Id == id);
+
+        if (learner is null) return NotFound();
+
+        var documentPaths = learner.Documents
+            .Select(x => storage.GetPath(x.StoredFileName))
+            .ToList();
+
+        db.Learners.Remove(learner);
+        db.AuditEntries.Add(new AuditEntry
+        {
+            UserId = User.Identity?.Name ?? "unknown",
+            Action = "Deleted",
+            EntityName = "Learner",
+            EntityId = id.ToString()
+        });
+
+        await db.SaveChangesAsync();
+
+        foreach (var path in documentPaths)
+        {
+            if (System.IO.File.Exists(path))
+                System.IO.File.Delete(path);
+        }
+
+        TempData["Success"] = "Learner record deleted successfully.";
+        return RedirectToAction(nameof(Index));
+    }
+
     public async Task<IActionResult> Details(int id)
     {
         var learner = await db.Learners
