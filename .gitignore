@@ -1,0 +1,22 @@
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+
+## Build output
+[Bb]in/
+[Oo]bj/
+
+## User secrets and local configuration
+appsettings.Development.json
+*.publishsettings
+
+## Local databases and uploads
+*.mdf
+*.ldf
+App_Data/uploads/
+
+## OS
+.DS_Store
+Thumbs.db
