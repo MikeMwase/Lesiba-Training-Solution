@@ -1,0 +1,3 @@
+@model CourseCategory
+@{ ViewData["Title"] = "Add course category"; }
+<div class="container section-pad"><p class="eyebrow">COURSE SETUP</p><h1>Add course category</h1><form asp-action="Create" method="post" class="card border-0 shadow-sm mt-4"><div class="card-body"><div asp-validation-summary="ModelOnly" class="text-danger"></div><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control"/><span asp-validation-for="Name" class="text-danger"></span></div><div class="card-footer bg-white"><button class="btn btn-gold">Save category</button> <a asp-controller="Courses" asp-action="Index" class="btn btn-link">Cancel</a></div></form></div>
