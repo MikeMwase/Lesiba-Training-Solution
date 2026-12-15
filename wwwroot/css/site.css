@@ -275,3 +275,112 @@ h1,h2,h3,h4,.lesiba-name { font-family: Manrope, "DM Sans", sans-serif; }
     .course-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .form-section { padding-bottom: 1.35rem; margin-bottom: 1.35rem; }
 }
+
+
+/* LMIS form visual system — intentionally scoped to staff data-entry forms */
+main .lmis-form {
+    overflow: hidden;
+    border: 1px solid #dfe6eb !important;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 14px 40px rgba(16,36,58,.075) !important;
+}
+main .lmis-form > .card-body { padding: clamp(1.25rem, 3vw, 2.6rem) !important; }
+main .lmis-form .form-section {
+    position: relative;
+    padding: 0 0 2rem;
+    margin: 0 0 2rem;
+    border-bottom: 1px solid #e8edf0;
+}
+main .lmis-form .form-section-title {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    gap: .8rem;
+    padding: .15rem 0 .85rem;
+    margin: 0 0 1.35rem;
+    border-bottom: 1px solid #edf0f2;
+    color: #10243a;
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: -.015em;
+}
+main .lmis-form .form-section-title:before {
+    content: "";
+    display: block;
+    flex: 0 0 5px;
+    width: 5px;
+    height: 27px;
+    border-radius: 5px;
+    background: #d5a63b;
+}
+main .lmis-form .form-label {
+    display: block;
+    margin: 0 0 .48rem;
+    color: #24394b;
+    font-size: .83rem;
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: .01em;
+}
+main .lmis-form .form-control,
+main .lmis-form .form-select {
+    width: 100%;
+    min-height: 49px;
+    padding: .72rem .9rem;
+    border: 1px solid #cbd5dd;
+    border-radius: 7px;
+    background-color: #fff;
+    color: #172b3c;
+    font-family: "DM Sans", sans-serif;
+    font-size: .94rem;
+    font-weight: 500;
+    line-height: 1.45;
+    box-shadow: none;
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+main .lmis-form textarea.form-control { min-height: 100px; resize: vertical; }
+main .lmis-form .form-control::placeholder { color: #84919c; opacity: 1; font-weight: 400; }
+main .lmis-form .form-control:hover,
+main .lmis-form .form-select:hover { border-color: #9eafb9; }
+main .lmis-form .form-control:focus,
+main .lmis-form .form-select:focus {
+    border-color: #37765c;
+    outline: 0;
+    box-shadow: 0 0 0 .22rem rgba(55,118,92,.14);
+}
+main .lmis-form .form-select {
+    padding-right: 2.65rem;
+    cursor: pointer;
+}
+main .lmis-form .form-select option {
+    padding: .65rem;
+    background: #fff;
+    color: #172b3c;
+    font-size: .94rem;
+}
+main .lmis-form .form-text,
+main .lmis-form .text-muted { color: #6d7c88 !important; font-size: .78rem; }
+main .lmis-form .text-danger { font-size: .78rem; }
+main .lmis-form .card-footer {
+    padding: 1.15rem clamp(1.25rem, 3vw, 2.6rem) !important;
+    border-top: 1px solid #e8edf0;
+    background: #f8fafb !important;
+}
+main .lmis-form .btn-gold { min-height: 44px; padding: .7rem 1.35rem; font-weight: 800; }
+main .lmis-form .btn-outline-secondary { min-height: 44px; padding: .7rem 1.2rem; font-weight: 700; }
+main .lmis-form .course-detail-panel {
+    padding: 1.15rem 1.25rem;
+    border: 1px solid #dce5e9;
+    border-left: 4px solid #d5a63b;
+    border-radius: 8px;
+    background: #f6f8f9;
+}
+main .lmis-form .course-detail-panel > strong { color: #10243a; font-size: .98rem; }
+@media (max-width: 575.98px) {
+    main .lmis-form > .card-body { padding: 1.15rem !important; }
+    main .lmis-form .form-section { padding-bottom: 1.4rem; margin-bottom: 1.4rem; }
+    main .lmis-form .form-section-title { font-size: 1rem; }
+    main .lmis-form .card-footer { display: flex; flex-wrap: wrap; gap: .65rem !important; }
+    main .lmis-form .card-footer .btn { flex: 1 1 auto; }
+}
