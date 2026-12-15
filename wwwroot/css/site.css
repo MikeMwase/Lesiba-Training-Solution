@@ -384,3 +384,68 @@ main .lmis-form .course-detail-panel > strong { color: #10243a; font-size: .98re
     main .lmis-form .card-footer { display: flex; flex-wrap: wrap; gap: .65rem !important; }
     main .lmis-form .card-footer .btn { flex: 1 1 auto; }
 }
+
+/* Internal LMIS dark theme — deliberately scoped away from the public website */
+body.lmis-theme {
+    --lmis-bg:#14283f;--lmis-nav:#0d1b2a;--lmis-panel:#203b55;--lmis-panel-raised:#294760;
+    --lmis-input:#172f46;--lmis-border:#38536a;--lmis-text:#f1f3f5;--lmis-muted:#b3c0cb;
+    min-height:100vh;background:var(--lmis-bg);color:var(--lmis-text);
+}
+.lmis-theme main{min-height:calc(100vh - 230px);background:var(--lmis-bg)}
+.lmis-theme main h1,.lmis-theme main h2,.lmis-theme main h3,.lmis-theme main h4,.lmis-theme main h5,.lmis-theme main h6,.lmis-theme main .h1,.lmis-theme main .h2,.lmis-theme main .h3,.lmis-theme main .h4,.lmis-theme main .h5,.lmis-theme main .h6{color:var(--lmis-text)}
+.lmis-theme main p,.lmis-theme main label,.lmis-theme main .form-label,.lmis-theme main .form-check-label,.lmis-theme main .form-text,.lmis-theme main small{color:var(--lmis-muted)}
+.lmis-theme main .eyebrow,.lmis-theme main .text-accent{color:var(--gold-light)}
+.lmis-theme .lesiba-nav{background:rgba(13,27,42,.98);border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.lmis-theme .lesiba-name,.lmis-theme .lesiba-nav .nav-link{color:var(--lmis-text)}
+.lmis-theme .lesiba-name small{color:var(--gold-light)}
+.lmis-theme .lesiba-nav .nav-link:hover,.lmis-theme .lesiba-nav .nav-link:focus{color:var(--gold-light)}
+.lmis-theme .nav-divider{background:rgba(255,255,255,.2)}
+.lmis-theme .navbar-toggler{border-color:rgba(255,255,255,.35)}
+.lmis-theme .navbar-toggler-icon{filter:invert(1) grayscale(1) brightness(2)}
+.lmis-theme .lesiba-nav .btn-outline-dark{color:var(--lmis-text);border-color:var(--lmis-border)}
+.lmis-theme .lesiba-nav .btn-outline-dark:hover{color:var(--lmis-nav);background:var(--gold);border-color:var(--gold)}
+.lmis-theme .card,.lmis-theme .stat-card,.lmis-theme .contact-card,.lmis-theme .course-detail-panel{color:var(--lmis-text);border:1px solid var(--lmis-border)!important;background:var(--lmis-panel);box-shadow:0 14px 38px rgba(0,0,0,.16)!important}
+.lmis-theme .card .card-body,.lmis-theme .card .card-footer{color:var(--lmis-text)}
+.lmis-theme .card .card-footer{background:#192f45!important;border-top:1px solid var(--lmis-border)}
+.lmis-theme .stat-card{border-radius:.75rem}.lmis-theme .stat-label{color:var(--lmis-muted)}.lmis-theme .stat-value{color:var(--gold-light)}
+.lmis-theme .table{--bs-table-color:var(--lmis-text);--bs-table-bg:var(--lmis-panel);--bs-table-border-color:var(--lmis-border);--bs-table-striped-color:var(--lmis-text);--bs-table-striped-bg:rgba(255,255,255,.035);--bs-table-hover-color:#fff;--bs-table-hover-bg:rgba(255,255,255,.075);color:var(--lmis-text);border-color:var(--lmis-border);margin-bottom:0}
+.lmis-theme .table>:not(caption)>*>*{color:inherit;background-color:transparent;border-bottom-color:var(--lmis-border)}
+.lmis-theme .table thead th{color:var(--gold-light);background:#192f45;font-size:.78rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap}
+.lmis-theme .table tbody tr:hover{background:rgba(255,255,255,.055)}.lmis-theme .table a:not(.btn){color:var(--gold-light)}
+.lmis-theme .text-muted,.lmis-theme .text-secondary{color:var(--lmis-muted)!important}.lmis-theme .text-dark{color:var(--lmis-text)!important}
+.lmis-theme .bg-white,.lmis-theme .bg-light{background:var(--lmis-panel)!important}
+.lmis-theme .border,.lmis-theme .border-top,.lmis-theme .border-bottom{border-color:var(--lmis-border)!important}
+.lmis-theme .form-label{color:var(--lmis-text)!important}
+.lmis-theme .form-control,.lmis-theme .form-select{min-height:47px;color:var(--lmis-text);border:1px solid var(--lmis-border);background-color:var(--lmis-input)}
+.lmis-theme textarea.form-control{min-height:110px}.lmis-theme .form-control::placeholder{color:#91a2b1}
+.lmis-theme .form-control:focus,.lmis-theme .form-select:focus{color:#fff;border-color:var(--gold);background-color:#1b3852;box-shadow:0 0 0 .22rem rgba(214,168,75,.17)}
+.lmis-theme .form-select option{color:var(--lmis-text);background:var(--lmis-input)}
+.lmis-theme .form-check-input{border-color:#71869a;background-color:var(--lmis-input)}
+.lmis-theme .form-check-input:checked{border-color:var(--gold);background-color:var(--gold)}
+.lmis-theme .form-section{border-bottom-color:var(--lmis-border)}
+.lmis-theme .form-section-title{color:var(--lmis-text);border-bottom-color:var(--lmis-border)}
+.lmis-theme .course-detail-panel{border-left:4px solid var(--gold)!important;background:#192f45!important}
+.lmis-theme .course-detail-panel>strong,.lmis-theme .course-detail-grid b{color:var(--lmis-text)}
+.lmis-theme .course-detail-grid span{color:var(--lmis-muted)}
+.lmis-theme .alert-info{color:#d9e9f5;border-color:#365a76;background:#1a3a54}
+.lmis-theme .alert-success{color:#d9f0e4;border-color:#356b56;background:#1c493c}
+.lmis-theme .alert-warning{color:#f8e9c7;border-color:#8b713d;background:#4b3d25}
+.lmis-theme .alert-danger{color:#f7d9dc;border-color:#82434a;background:#4a292f}
+.lmis-theme .btn-outline-secondary{color:#e1e8ed;border-color:#71869a}
+.lmis-theme .btn-outline-secondary:hover{color:var(--lmis-nav);background:#dce4ea;border-color:#dce4ea}
+.lmis-theme .btn-outline-primary{color:#9ecbfa;border-color:#5687b5}
+.lmis-theme .btn-outline-primary:hover{color:#10243a;background:#9ecbfa}
+.lmis-theme .btn-outline-danger{color:#ffb9c0;border-color:#b86b75}
+.lmis-theme .btn-outline-danger:hover{color:#271116;background:#ffb9c0}
+.lmis-theme .pagination .page-link{color:var(--lmis-text);border-color:var(--lmis-border);background:var(--lmis-panel)}
+.lmis-theme .pagination .active .page-link{color:var(--lmis-nav);border-color:var(--gold);background:var(--gold)}
+.lmis-theme .site-footer{border-top:1px solid rgba(255,255,255,.08)}
+.lmis-theme .lmis-form{border-color:var(--lmis-border)!important;background:var(--lmis-panel)}
+.lmis-theme main .lmis-form .form-section-title{color:var(--lmis-text)}
+.lmis-theme main .lmis-form .form-label{color:#e2e9ef}
+.lmis-theme main .lmis-form .form-control,.lmis-theme main .lmis-form .form-select{color:var(--lmis-text);border-color:var(--lmis-border);background-color:var(--lmis-input)}
+.lmis-theme main .lmis-form .form-control:focus,.lmis-theme main .lmis-form .form-select:focus{border-color:var(--gold);background-color:#1b3852;box-shadow:0 0 0 .22rem rgba(214,168,75,.17)}
+.lmis-theme main .lmis-form .form-select option{color:var(--lmis-text);background:var(--lmis-input)}
+.lmis-theme main .lmis-form .course-detail-panel{border-color:var(--lmis-border);background:#192f45}
+.lmis-theme main .lmis-form .card-footer{background:#192f45!important;border-color:var(--lmis-border)}
+@media(max-width:991.98px){.lmis-theme .lesiba-nav .navbar-collapse{padding:.8rem 1rem 1rem;border-top:1px solid rgba(255,255,255,.1)}}
