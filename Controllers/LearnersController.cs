@@ -14,6 +14,7 @@ public class LearnersController(LesibaDbContext db, IFileStorageService storage)
     private async Task LoadFormDataAsync(int? selectedCourseId = null)
     {
         var courses = await db.Courses.AsNoTracking()
+            .Include(x => x.Category)
             .Where(x => x.Status == "Active" || x.Status == "Draft")
             .OrderBy(x => x.Title)
             .ToListAsync();
