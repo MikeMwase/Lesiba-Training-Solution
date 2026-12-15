@@ -247,3 +247,31 @@ h1,h2,h3,h4,.lesiba-name { font-family: Manrope, "DM Sans", sans-serif; }
     *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     .reveal { opacity: 1; transform: none; }
 }
+
+
+/* Consistent, accessible form controls across the LMIS */
+.form-intro { max-width: 760px; margin: .8rem 0 0; color: var(--muted); line-height: 1.75; }
+.form-section { padding: 0 0 1.8rem; margin: 0 0 1.8rem; border-bottom: 1px solid var(--line); }
+.form-section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.form-section-title { display: flex; align-items: center; gap: .7rem; margin: 0 0 1.25rem; color: var(--navy); font-family: Manrope, sans-serif; font-size: 1.12rem; font-weight: 800; }
+.form-section-title:before { content: ""; width: 4px; height: 1.25rem; border-radius: 4px; background: var(--gold); }
+.optional-note { color: var(--muted); font-family: "DM Sans", sans-serif; font-size: .72rem; font-weight: 600; }
+.form-label { display: inline-block; margin-bottom: .45rem; color: #263d50; font-size: .88rem; font-weight: 800; letter-spacing: .005em; }
+.form-control, .form-select { min-height: 48px; border: 1px solid #cbd5dc; border-radius: 5px; color: #172b3c; background-color: #fff; font-size: .96rem; font-weight: 500; box-shadow: none; }
+.form-control::placeholder { color: #778694; opacity: 1; font-weight: 400; }
+.form-control:focus, .form-select:focus { border-color: var(--green); box-shadow: 0 0 0 .2rem rgba(55,118,92,.13); }
+.form-select { padding-right: 2.7rem; cursor: pointer; }
+.form-select option { padding: .65rem; color: #172b3c; background: #fff; font-weight: 500; }
+.form-text { color: #647584; font-size: .78rem; }
+.form-check-label { color: #33485a; line-height: 1.6; }
+.form-check-input { width: 1.1rem; height: 1.1rem; margin-top: .2rem; border-color: #9aaab5; }
+.form-check-input:checked { border-color: var(--green); background-color: var(--green); }
+.course-detail-panel { padding: 1rem 1.15rem; border: 1px solid #dce5e9; border-left: 4px solid var(--gold); border-radius: 5px; background: #f7f9fa; color: var(--navy); }
+.course-detail-panel > strong { display: block; margin-bottom: .75rem; font-family: Manrope, sans-serif; font-weight: 800; }
+.course-detail-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem 1rem; }
+.course-detail-grid span { display: flex; flex-direction: column; gap: .2rem; color: #687887; font-size: .76rem; }
+.course-detail-grid b { color: #1d3448; font-size: .9rem; font-weight: 800; }
+@media (max-width: 767.98px) {
+    .course-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .form-section { padding-bottom: 1.35rem; margin-bottom: 1.35rem; }
+}
