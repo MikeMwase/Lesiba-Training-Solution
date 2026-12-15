@@ -1,34 +1,110 @@
 @model Learner
 @using Lesiba.TrainingSolution.Models.Enums
-@{ViewData["Title"]="Edit learner";}
-<div class="container section-pad"><p class="eyebrow">LEARNER MANAGEMENT</p><h1>Edit learner</h1>
-<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="card border-0 shadow-sm mt-4"><input type="hidden" asp-for="Id"/><div class="card-body p-4">
-<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-<h2 class="h5 mb-3">Personal information</h2><div class="row g-3">
-<div class="col-md-6"><label asp-for="FirstNames" class="form-label"></label><input asp-for="FirstNames" class="form-control"/><span asp-validation-for="FirstNames" class="text-danger"></span></div>
-<div class="col-md-6"><label asp-for="Surname" class="form-label"></label><input asp-for="Surname" class="form-control"/><span asp-validation-for="Surname" class="text-danger"></span></div>
-<div class="col-md-6"><label asp-for="IdentificationNumber" class="form-label"></label><input asp-for="IdentificationNumber" class="form-control"/><span asp-validation-for="IdentificationNumber" class="text-danger"></span></div>
-<div class="col-md-6"><label asp-for="DateOfBirth" class="form-label"></label><input asp-for="DateOfBirth" type="date" class="form-control"/><span asp-validation-for="DateOfBirth" class="text-danger"></span></div>
-<div class="col-md-6"><label asp-for="Gender" class="form-label"></label><select asp-for="Gender" class="form-select"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
-<div class="col-md-6"><label asp-for="Equity" class="form-label"></label><select asp-for="Equity" asp-items="Html.GetEnumSelectList<EquityCode>()" class="form-select"><option value="">Select</option></select></div>
-<div class="col-md-6"><label asp-for="Citizenship" class="form-label"></label><select asp-for="Citizenship" asp-items="Html.GetEnumSelectList<CitizenStatusCode>()" class="form-select"><option value="">Select</option></select></div>
-<div class="col-md-6"><label asp-for="DisabilityStatus" class="form-label"></label><select asp-for="DisabilityStatus" asp-items="Html.GetEnumSelectList<DisabilityCode>()" class="form-select"><option value="">Select</option></select></div>
-<div class="col-md-6"><label asp-for="CurrentEmployment" class="form-label"></label><select asp-for="CurrentEmployment" asp-items="Html.GetEnumSelectList<EmploymentStatus>()" class="form-select"><option value="">Select</option></select></div>
+@using Lesiba.TrainingSolution.Models
+@{
+    ViewData["Title"] = "Edit learner";
+    var courses = ViewBag.Courses as IEnumerable<Course> ?? Enumerable.Empty<Course>();
+}
+<div class="container section-pad">
+    <p class="eyebrow">LEARNER MANAGEMENT</p>
+    <h1>Edit learner record</h1>
+    <p class="form-intro">Enter the learner's personal, contact and training information. Fields marked * are required.</p>
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="card border-0 shadow-sm mt-4">
+        <input type="hidden" asp-for="Id" />
+        <div class="card-body p-4 p-lg-5">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            <section class="form-section">
+                <h2 class="form-section-title">Personal information</h2>
+                <div class="row g-3">
+                    <div class="col-md-6"><label asp-for="FirstNames" class="form-label"></label><input asp-for="FirstNames" class="form-control" autocomplete="given-name" placeholder="Enter first name(s)" /><span asp-validation-for="FirstNames" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="Surname" class="form-label"></label><input asp-for="Surname" class="form-control" autocomplete="family-name" placeholder="Enter surname" /><span asp-validation-for="Surname" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="IdentificationNumber" class="form-label"></label><input asp-for="IdentificationNumber" class="form-control" inputmode="numeric" maxlength="13" placeholder="13-digit South African ID number" /><span asp-validation-for="IdentificationNumber" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="DateOfBirth" class="form-label"></label><input asp-for="DateOfBirth" type="date" class="form-control" /><span asp-validation-for="DateOfBirth" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="Gender" class="form-label"></label><select asp-for="Gender" class="form-select"><option value="">Choose gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select><span asp-validation-for="Gender" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="Equity" class="form-label"></label><select asp-for="Equity" asp-items="Html.GetEnumSelectList<EquityCode>()" class="form-select"><option value="">Choose equity group</option></select><span asp-validation-for="Equity" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="Citizenship" class="form-label"></label><select asp-for="Citizenship" asp-items="Html.GetEnumSelectList<CitizenStatusCode>()" class="form-select"><option value="">Choose citizenship status</option></select><span asp-validation-for="Citizenship" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="DisabilityStatus" class="form-label"></label><select asp-for="DisabilityStatus" asp-items="Html.GetEnumSelectList<DisabilityCode>()" class="form-select"><option value="">Choose disability status</option></select><span asp-validation-for="DisabilityStatus" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="CurrentEmployment" class="form-label"></label><select asp-for="CurrentEmployment" asp-items="Html.GetEnumSelectList<EmploymentStatus>()" class="form-select"><option value="">Choose employment status</option></select><span asp-validation-for="CurrentEmployment" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="HighestQualification" class="form-label"></label><select asp-for="HighestQualification" asp-items="Html.GetEnumSelectList<QualificationLevel>()" class="form-select"><option value="">Choose highest qualification</option></select><span asp-validation-for="HighestQualification" class="text-danger"></span></div>
+                </div>
+            </section>
+            <section class="form-section">
+                <h2 class="form-section-title">Contact and residential address</h2>
+                <div class="row g-3">
+                    <div class="col-md-6"><label asp-for="Email" class="form-label"></label><input asp-for="Email" type="email" class="form-control" autocomplete="email" placeholder="name@example.com" /><span asp-validation-for="Email" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="MobileNumber" class="form-label"></label><input asp-for="MobileNumber" type="tel" class="form-control" autocomplete="tel" placeholder="e.g. 082 123 4567" /><span asp-validation-for="MobileNumber" class="text-danger"></span></div>
+                    <div class="col-12"><label asp-for="HomeAddress" class="form-label"></label><textarea asp-for="HomeAddress" class="form-control" rows="2" placeholder="Street number, street name, suburb and town"></textarea><span asp-validation-for="HomeAddress" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="Province" class="form-label"></label><select asp-for="Province" asp-items="Html.GetEnumSelectList<ProvinceCode>()" class="form-select"><option value="">Choose province</option></select><span asp-validation-for="Province" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="PostalCode" class="form-label"></label><input asp-for="PostalCode" class="form-control" inputmode="numeric" placeholder="Enter postal code" /><span asp-validation-for="PostalCode" class="text-danger"></span></div>
+                </div>
+            </section>
+            <section class="form-section">
+                <h2 class="form-section-title">Training programme</h2>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label asp-for="CourseId" class="form-label">Select Training Programme</label>
+                        <select asp-for="CourseId" class="form-select" id="CourseId">
+                            <option value="">Choose a QCTO programme</option>
+                            @foreach (var course in courses)
+                            {
+                                <option value="@course.Id" data-code="@course.ProgrammeCode" data-nqf="@course.NqfLevel" data-credits="@course.Credits" data-category="@course.Category?.Name">@course.Title</option>
+                            }
+                        </select>
+                        <span asp-validation-for="CourseId" class="text-danger"></span>
+                        <div id="course-details" class="course-detail-panel mt-3" aria-live="polite">
+                            <strong id="course-detail-title">Programme information</strong>
+                            <div class="course-detail-grid">
+                                <span>Programme code <b id="course-detail-code">—</b></span>
+                                <span>NQF level <b id="course-detail-nqf">—</b></span>
+                                <span>Credits <b id="course-detail-credits">—</b></span>
+                                <span>Category <b id="course-detail-category">—</b></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6"><label asp-for="GrantReferenceNumber" class="form-label"></label><input asp-for="GrantReferenceNumber" class="form-control" placeholder="Enter grant reference, if applicable" /><span asp-validation-for="GrantReferenceNumber" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="ProgrammeDuration" class="form-label"></label><input asp-for="ProgrammeDuration" class="form-control" placeholder="e.g. 12 months" /><span asp-validation-for="ProgrammeDuration" class="text-danger"></span></div>
+                    <div class="col-md-6"><label asp-for="PossibleStartDate" class="form-label"></label><input asp-for="PossibleStartDate" class="form-control" placeholder="e.g. January 2027" /><span asp-validation-for="PossibleStartDate" class="text-danger"></span></div>
+                </div>
+            </section>
+            <section class="form-section">
+                <h2 class="form-section-title">Funder contact details <span class="optional-note">Optional</span></h2>
+                <div class="row g-3">
+                    <div class="col-md-6"><label asp-for="FunderOrganisation" class="form-label"></label><input asp-for="FunderOrganisation" class="form-control" placeholder="Organisation name" /></div>
+                    <div class="col-md-6"><label asp-for="FunderContactPerson" class="form-label"></label><input asp-for="FunderContactPerson" class="form-control" placeholder="Contact person's full name" /></div>
+                    <div class="col-md-6"><label asp-for="FunderContactNumber" class="form-label"></label><input asp-for="FunderContactNumber" class="form-control" placeholder="Contact number" /></div>
+                    <div class="col-12"><label asp-for="FunderPhysicalAddress" class="form-label"></label><textarea asp-for="FunderPhysicalAddress" class="form-control" rows="2" placeholder="Funder's physical address"></textarea></div>
+                </div>
+            </section>
+            <section class="form-section mb-0">
+                <div class="form-check"><input asp-for="HasConsentedToPopiaDataSharing" class="form-check-input" /><label asp-for="HasConsentedToPopiaDataSharing" class="form-check-label">I confirm that the learner has provided the required POPIA data-sharing consent.</label><span asp-validation-for="HasConsentedToPopiaDataSharing" class="text-danger d-block"></span></div>
+            </section>
+        </div>
+        <div class="card-footer bg-white p-3 d-flex gap-2"><button type="submit" class="btn btn-gold">Save learner changes</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+    </form>
 </div>
-<hr class="my-4"/><h2 class="h5 mb-3">Contact and address</h2><div class="row g-3">
-<div class="col-md-6"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control"/></div><div class="col-md-6"><label asp-for="MobileNumber" class="form-label"></label><input asp-for="MobileNumber" class="form-control"/></div>
-<div class="col-12"><label asp-for="HomeAddress" class="form-label"></label><textarea asp-for="HomeAddress" class="form-control" rows="2"></textarea></div>
-<div class="col-md-6"><label asp-for="Province" class="form-label"></label><select asp-for="Province" asp-items="Html.GetEnumSelectList<ProvinceCode>()" class="form-select"><option value="">Select province</option></select></div><div class="col-md-6"><label asp-for="PostalCode" class="form-label"></label><input asp-for="PostalCode" class="form-control"/></div>
-</div>
-<hr class="my-4"/><h2 class="h5 mb-3">Academic and funding details</h2><div class="row g-3">
-<div class="col-md-6"><label asp-for="HighestQualification" class="form-label"></label><select asp-for="HighestQualification" asp-items="Html.GetEnumSelectList<QualificationLevel>()" class="form-select"><option value="">Select qualification</option></select></div>
-<div class="col-md-6"><label asp-for="FieldOfStudy" class="form-label"></label><input asp-for="FieldOfStudy" class="form-control"/></div>
-<div class="col-md-6"><label asp-for="PaymentMethod" class="form-label"></label><select asp-for="PaymentMethod" asp-items="Html.GetEnumSelectList<FundingType>()" class="form-select"><option value="">Select funding method</option></select></div>
-<div class="col-md-6"><label asp-for="GrantProviderName" class="form-label"></label><input asp-for="GrantProviderName" class="form-control"/></div>
-<div class="col-md-6"><label asp-for="GrantReferenceNumber" class="form-label"></label><input asp-for="GrantReferenceNumber" class="form-control"/></div>
-<div class="col-md-6"><label asp-for="SelectedShortCourse" class="form-label"></label><input asp-for="SelectedShortCourse" class="form-control"/></div>
-<div class="col-md-6"><label asp-for="ReferredBy" class="form-label"></label><input asp-for="ReferredBy" class="form-control"/></div>
-<div class="col-md-6"><label asp-for="HowDidYouHearAboutUs" class="form-label"></label><input asp-for="HowDidYouHearAboutUs" class="form-control"/></div>
-</div>
-<hr class="my-4"/><div class="form-check"><input asp-for="HasConsentedToPopiaDataSharing" class="form-check-input"/><label asp-for="HasConsentedToPopiaDataSharing" class="form-check-label">I confirm that the learner has provided the required POPIA data-sharing consent.</label><span asp-validation-for="HasConsentedToPopiaDataSharing" class="text-danger d-block"></span></div>
-</div><div class="card-footer bg-white p-3"><button class="btn btn-gold">Save changes</button><a asp-action="Index" class="btn btn-link">Cancel</a></div></form></div>
+@section Scripts {
+<script>
+(() => {
+    const select = document.getElementById('CourseId');
+    if (!select) return;
+    const fields = {
+        title: document.getElementById('course-detail-title'),
+        code: document.getElementById('course-detail-code'),
+        nqf: document.getElementById('course-detail-nqf'),
+        credits: document.getElementById('course-detail-credits'),
+        category: document.getElementById('course-detail-category')
+    };
+    const update = () => {
+        const option = select.options[select.selectedIndex];
+        const selected = option && option.value;
+        fields.title.textContent = selected ? option.text : 'Programme information';
+        fields.code.textContent = selected ? option.dataset.code : '—';
+        fields.nqf.textContent = selected ? option.dataset.nqf : '—';
+        fields.credits.textContent = selected ? option.dataset.credits : '—';
+        fields.category.textContent = selected ? (option.dataset.category || 'QCTO') : '—';
+    };
+    select.addEventListener('change', update);
+    update();
+})();
+</script>
+}
