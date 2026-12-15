@@ -7,8 +7,10 @@
     </div>
     <div class="card border-0 shadow-sm"><div class="card-body">
         <dl class="row">
-            <dt class="col-sm-3">SAQA ID</dt><dd class="col-sm-9">@Model.SaqaId</dd>
+            <dt class="col-sm-3">Programme Code</dt><dd class="col-sm-9">@Model.ProgrammeCode</dd>
+            <dt class="col-sm-3">SAQA ID</dt><dd class="col-sm-9">@(Model.SaqaId?.ToString() ?? "Not assigned")</dd>
             <dt class="col-sm-3">NQF Level</dt><dd class="col-sm-9">@Model.NqfLevel</dd>
+            <dt class="col-sm-3">Credits</dt><dd class="col-sm-9">@Model.Credits</dd>
             <dt class="col-sm-3">Course Fee</dt><dd class="col-sm-9">@Model.Price.ToString("C")</dd>
             <dt class="col-sm-3">Programme Type</dt><dd class="col-sm-9">@Model.ProgramType</dd>
             <dt class="col-sm-3">Category</dt><dd class="col-sm-9">@Model.Category?.Name</dd>
