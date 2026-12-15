@@ -20,13 +20,14 @@ public static class DbInitializer
         "Reporting Officer"
     ];
 
-    // These are initial account credentials. Change them after the first login.
-    private static readonly (string Email, string Password, string FullName, string Role)[] StaffAccounts =
+    // Initial account credentials. Change them after the first login.
+    // A configuration setting (e.g. Seed__AdminPassword) overrides the default if present.
+    private static readonly (string Email, string PasswordKey, string DefaultPassword, string FullName, string Role)[] StaffAccounts =
     [
-        ("admin@lesiba.co.za", "AdminPass123!", "Lesiba Administrator", AdminRole),
-        ("staff@lesiba.co.za", "StaffPass123!", "Training Manager", "Training Manager"),
-        ("reception@lesiba.co.za", "ReceptionPass123!", "Learner Administrator", "Learner Administrator"),
-        ("sarah.jenkins@lesiba.co.za", "AssessorPass123!", "Sarah Jenkins", "Assessor")
+        ("admin@lesiba.co.za", "Seed:AdminPassword", "AdminPass123!", "Lesiba Administrator", AdminRole),
+        ("staff@lesiba.co.za", "Seed:StaffPassword", "StaffPass123!", "Training Manager", "Training Manager"),
+        ("reception@lesiba.co.za", "Seed:ReceptionPassword", "ReceptionPass123!", "Learner Administrator", "Learner Administrator"),
+        ("sarah.jenkins@lesiba.co.za", "Seed:AssessorPassword", "AssessorPass123!", "Sarah Jenkins", "Assessor")
     ];
 
     public static async Task InitializeAsync(
@@ -61,14 +62,21 @@ public static class DbInitializer
 
         await Step("Roles", () => SeedRolesAsync(roleManager));
 
+        var resetPasswords = string.Equals(
+            configuration["Seed:ResetPasswords"], "true", StringComparison.OrdinalIgnoreCase);
+
         foreach (var account in StaffAccounts)
         {
+            var configured = configuration[account.PasswordKey];
+            var password = string.IsNullOrWhiteSpace(configured) ? account.DefaultPassword : configured;
+
             await Step($"Account {account.Email}", () => SeedUserAsync(
                 userManager,
                 account.Email,
                 account.FullName,
                 account.Role,
-                account.Password));
+                password,
+                resetPasswords));
         }
 
         if (failures.Count > 0)
@@ -87,13 +95,15 @@ public static class DbInitializer
         }
     }
 
-    // Creates an account if missing. Existing passwords are never reset.
+    // Creates an account if missing. Existing passwords are only changed when
+    // Seed:ResetPasswords is "true" (use it once, then remove the setting).
     private static async Task SeedUserAsync(
         UserManager<LesibaUser> userManager,
         string email,
         string fullName,
         string role,
-        string? password)
+        string password,
+        bool resetPassword)
     {
         var user = await userManager.FindByEmailAsync(email);
 
@@ -109,6 +119,16 @@ public static class DbInitializer
             };
 
             EnsureSucceeded(await userManager.CreateAsync(user, password), $"Create user {email}");
+        }
+        else if (resetPassword)
+        {
+            var token = await userManager.GeneratePasswordResetTokenAsync(user);
+            EnsureSucceeded(await userManager.ResetPasswordAsync(user, token, password), $"Reset password {email}");
+
+            user.IsActive = true;
+            user.LockoutEnd = null;
+            EnsureSucceeded(await userManager.UpdateAsync(user), $"Reactivate {email}");
+            await userManager.ResetAccessFailedCountAsync(user);
         }
 
         if (!await userManager.IsInRoleAsync(user, role))

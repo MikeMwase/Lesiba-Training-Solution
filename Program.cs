@@ -32,6 +32,11 @@ builder.Services.AddIdentity<LesibaUser, IdentityRole>(options =>
 var dataProtectionPath = Path.Combine(builder.Environment.ContentRootPath, "App_Data", "DataProtection-Keys");
 Directory.CreateDirectory(dataProtectionPath);
 
+// Make sure the writable folders exist on a fresh deployment.
+var appDataPath = Path.Combine(builder.Environment.ContentRootPath, "App_Data");
+Directory.CreateDirectory(Path.Combine(appDataPath, "uploads"));
+Directory.CreateDirectory(Path.Combine(appDataPath, "logs"));
+
 builder.Services.AddDataProtection()
     .SetApplicationName("Lesiba.TrainingSolution")
     .PersistKeysToFileSystem(new DirectoryInfo(dataProtectionPath));
@@ -98,13 +103,36 @@ using (var scope = app.Services.CreateScope())
             app.Configuration,
             app.Logger,
             app.Environment.IsDevelopment());
+
+        // Record a successful first-run check in a file so it can be confirmed on hosts
+        // where stdout logging is switched off (for example MonsterASP).
+        var userManager = services.GetRequiredService<UserManager<LesibaUser>>();
+        var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+        var userCount = await userManager.Users.CountAsync();
+        var roleCount = await roleManager.Roles.CountAsync();
+        app.Logger.LogInformation("Startup complete. Users: {Users}, Roles: {Roles}.", userCount, roleCount);
+        WriteStartupLog(appDataPath, $"Startup OK. Users: {userCount}, Roles: {roleCount}.");
     }
     catch (Exception ex) when (!app.Environment.IsDevelopment())
     {
         app.Logger.LogError(ex, "Database initialization failed.");
+        WriteStartupLog(appDataPath, "Database initialization FAILED." + Environment.NewLine + ex);
     }
 }
 
 app.Run();
+
+static void WriteStartupLog(string appDataPath, string message)
+{
+    try
+    {
+        var file = Path.Combine(appDataPath, "logs", $"startup-{DateTime.UtcNow:yyyyMMdd}.log");
+        File.AppendAllText(file, $"[{DateTime.UtcNow:O}] {message}{Environment.NewLine}");
+    }
+    catch
+    {
+        // Logging must never stop the application from starting.
+    }
+}
 
 public partial class Program { }
