@@ -87,6 +87,75 @@ public static class DbInitializer
         }
     }
 
+    private static async Task SeedQctoCoursesAsync(LesibaDbContext context)
+    {
+        var category = await context.CourseCategories.FirstOrDefaultAsync(x => x.Name == "QCTO");
+        if (category is null)
+        {
+            category = new CourseCategory { Name = "QCTO" };
+            context.CourseCategories.Add(category);
+            await context.SaveChangesAsync();
+        }
+
+        var programmes = new[]
+        {
+            new { Title = "Livestock Farm Assistant", Code = "SP-250807", Nqf = "2", Credits = 55 },
+            new { Title = "Horticultural Farm Worker", Code = "SP-250903", Nqf = "2", Credits = 60 },
+            new { Title = "Poultry Production Supervisor", Code = "SP-250904", Nqf = "3", Credits = 44 },
+            new { Title = "Landscape and Ornamental Horticulture Supervisor", Code = "SP-250205", Nqf = "3", Credits = 38 }
+        };
+
+        foreach (var item in programmes)
+        {
+            var existing = await context.Courses.FirstOrDefaultAsync(x => x.ProgrammeCode == item.Code);
+            if (existing is null)
+            {
+                context.Courses.Add(new Course
+                {
+                    Title = item.Title,
+                    ProgrammeCode = item.Code,
+                    NqfLevel = item.Nqf,
+                    Credits = item.Credits,
+                    SaqaId = null,
+                    Price = 0m,
+                    CourseCategoryId = category.Id,
+                    ProgramType = "Skills Programme",
+                    Status = "Active",
+                    Description = "QCTO skills programme. Configure the course fee before invoicing."
+                });
+            }
+            else
+            {
+                existing.Title = item.Title;
+                existing.NqfLevel = item.Nqf;
+                existing.Credits = item.Credits;
+                existing.CourseCategoryId = category.Id;
+                existing.ProgramType = "Skills Programme";
+            }
+        }
+
+        await context.SaveChangesAsync();
+
+        // Preserve legacy free-text selections and link exact matches to the new course records.
+        var courses = await context.Courses.AsNoTracking().ToListAsync();
+        var learners = await context.Learners
+            .Where(x => x.CourseId == null && x.SelectedShortCourse != null)
+            .ToListAsync();
+
+        foreach (var learner in learners)
+        {
+            var value = learner.SelectedShortCourse!.Trim();
+            var match = courses.FirstOrDefault(x =>
+                string.Equals(x.Title, value, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(x.ProgrammeCode, value, StringComparison.OrdinalIgnoreCase));
+            if (match is not null)
+                learner.CourseId = match.Id;
+        }
+
+        if (learners.Count > 0)
+            await context.SaveChangesAsync();
+    }
+
     private static async Task SeedRolesAsync(RoleManager<IdentityRole> roleManager)
     {
         foreach (var role in Roles)
