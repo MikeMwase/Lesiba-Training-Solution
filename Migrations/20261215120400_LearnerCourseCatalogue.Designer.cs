@@ -12,6 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Lesiba.TrainingSolution.Migrations
 {
     [DbContext(typeof(LesibaDbContext))]
+    [Migration("20261215120400_LearnerCourseCatalogue")]
     partial class LearnerCourseCatalogue : Migration
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
