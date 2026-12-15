@@ -225,7 +225,15 @@ namespace Lesiba.TrainingSolution.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
-                    b.Property<int>("SaqaId")
+                    b.Property<int>("Credits")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ProgrammeCode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int?>("SaqaId")
                         .HasColumnType("int");
 
                     b.Property<string>("Status")
@@ -242,8 +250,12 @@ namespace Lesiba.TrainingSolution.Migrations
 
                     b.HasIndex("CourseCategoryId");
 
-                    b.HasIndex("SaqaId")
+                    b.HasIndex("ProgrammeCode")
                         .IsUnique();
+
+                    b.HasIndex("SaqaId")
+                        .IsUnique()
+                        .HasFilter("[SaqaId] IS NOT NULL");
 
                     b.ToTable("Courses");
                 });
@@ -450,11 +462,6 @@ namespace Lesiba.TrainingSolution.Migrations
                     b.Property<int>("Equity")
                         .HasColumnType("int");
 
-                    b.Property<string>("FieldOfStudy")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
-
                     b.Property<string>("FirstNames")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -481,10 +488,6 @@ namespace Lesiba.TrainingSolution.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<string>("GrantProviderName")
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
-
                     b.Property<string>("GrantReferenceNumber")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -500,10 +503,6 @@ namespace Lesiba.TrainingSolution.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<string>("HowDidYouHearAboutUs")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
                     b.Property<string>("IdentificationNumber")
                         .IsRequired()
                         .HasMaxLength(13)
@@ -514,9 +513,6 @@ namespace Lesiba.TrainingSolution.Migrations
                         .HasMaxLength(15)
                         .HasColumnType("nvarchar(15)");
 
-                    b.Property<int>("PaymentMethod")
-                        .HasColumnType("int");
-
                     b.Property<string>("PossibleStartDate")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -526,16 +522,15 @@ namespace Lesiba.TrainingSolution.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
+                    b.Property<int?>("CourseId")
+                        .HasColumnType("int");
+
                     b.Property<string>("ProgrammeDuration")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("Province")
                         .HasColumnType("int");
-
-                    b.Property<string>("ReferredBy")
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
 
                     b.Property<string>("RegistrationNumber")
                         .IsRequired()
@@ -566,6 +561,8 @@ namespace Lesiba.TrainingSolution.Migrations
                         .IsUnique();
 
                     b.HasIndex("WorkplacePlacementId");
+
+                    b.HasIndex("CourseId");
 
                     b.ToTable("Learners");
                 });
@@ -1008,6 +1005,13 @@ namespace Lesiba.TrainingSolution.Migrations
                         .WithMany("Learners")
                         .HasForeignKey("WorkplacePlacementId")
                         .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Lesiba.TrainingSolution.Models.Course", "SelectedCourse")
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("SelectedCourse");
 
                     b.Navigation("WorkplacePlacement");
                 });
