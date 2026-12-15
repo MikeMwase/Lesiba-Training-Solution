@@ -43,6 +43,7 @@ builder.Services.AddDataProtection()
     .PersistKeysToFileSystem(new DirectoryInfo(dataProtectionPath));
 
 // Route all authentication endpoints through ASP.NET Core Identity Razor Pages.
+// SameAsRequest allows the auth cookie to work on HTTP deployments as well as HTTPS.
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Identity/Account/Login";
@@ -50,13 +51,12 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Identity/Account/AccessDenied";
     options.Cookie.Name = ".Lesiba.Identity";
     options.Cookie.HttpOnly = true;
-    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
     options.Cookie.SameSite = SameSiteMode.Lax;
     options.SlidingExpiration = true;
 });
 
-// MonsterASP terminates HTTPS at its reverse proxy. Honour the original scheme
-// before HTTPS redirection and authentication middleware.
+// Honour the original scheme supplied by MonsterASP's reverse proxy.
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders =
@@ -78,12 +78,13 @@ app.UseForwardedHeaders();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    app.UseHsts();
+
+    // HSTS is intentionally not enabled: this deployment must remain reachable over HTTP.
 }
 
 app.UseMiddleware<ProductionErrorLoggingMiddleware>();
 
-app.UseHttpsRedirection();
+// HTTPS redirection is intentionally disabled so HTTP requests are not redirected.
 app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
