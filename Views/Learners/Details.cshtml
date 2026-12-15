@@ -35,7 +35,7 @@
                     <h2 class="h5">Learner information</h2>
                     <p><strong>Email:</strong> @(Model.Email ?? "—")</p>
                     <p><strong>Phone:</strong> @(Model.MobileNumber ?? "—")</p>
-                    <p><strong>Programme:</strong> @(string.Join(", ", Model.EnrolledCourses.Select(c => c.Title)))</p>
+                    <p><strong>Selected training programme:</strong> @(Model.SelectedCourse?.Title ?? Model.SelectedShortCourse ?? "Not selected")</p><p><strong>Additional enrolled courses:</strong> @(Model.EnrolledCourses.Any() ? string.Join(", ", Model.EnrolledCourses.Select(c => c.Title)) : "—")</p>
                     <p><strong>Registered:</strong> @Model.DateCreated.ToLocalTime().ToString("dd MMM yyyy")</p>
                     <div class="d-flex flex-wrap gap-2 mt-3">
                         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-primary">Edit learner details</a>
