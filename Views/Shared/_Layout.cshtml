@@ -39,11 +39,11 @@
                             <li class="nav-item"><a class="nav-link" asp-controller="Assessors" asp-action="Index">Assessors</a></li>
                             <li class="nav-item"><a class="nav-link" asp-controller="Courses" asp-action="Index">Courses</a></li>
                         }
-                        <li class="nav-item"><form asp-controller="Account" asp-action="Logout" method="post" class="ms-lg-2"><button class="btn btn-outline-dark btn-sm">Sign out</button></form></li>
+                        <li class="nav-item"><a class="btn btn-outline-dark btn-sm ms-lg-2" asp-area="Identity" asp-page="/Account/Logout">Sign out</a></li>
                     }
                     else
                     {
-                        <li class="nav-item ms-lg-3"><a class="btn btn-nav-cta" asp-controller="Account" asp-action="Login">Staff Login <span aria-hidden="true">↗</span></a></li>
+                        <li class="nav-item ms-lg-3"><a class="btn btn-nav-cta" asp-area="Identity" asp-page="/Account/Login">Staff Login <span aria-hidden="true">↗</span></a></li>
                     }
                 </ul>
             </div>
