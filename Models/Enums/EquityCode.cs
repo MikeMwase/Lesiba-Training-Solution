@@ -1,3 +1,10 @@
-using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 namespace Lesiba.TrainingSolution.Models.Enums;
-public enum EquityCode{[Description("Black African")]BA,[Description("Coloured")]BC,[Description("Indian/Asian")]BI,[Description("White")]WH,[Description("Other")]Oth}
+public enum EquityCode
+{
+    [Display(Name = "Black African")] BA,
+    [Display(Name = "Coloured")] BC,
+    [Display(Name = "Indian / Asian")] BI,
+    [Display(Name = "White")] WH,
+    [Display(Name = "Other")] Oth
+}
