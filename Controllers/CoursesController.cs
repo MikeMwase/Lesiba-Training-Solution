@@ -12,61 +12,42 @@ public class CoursesController(LesibaDbContext db) : Controller
 {
     private async Task LoadFormDataAsync(int? selected = null)
     {
-        var categories = await db.CourseCategories.AsNoTracking()
-            .OrderBy(x => x.Name)
-            .ToListAsync();
-
+        var categories = await db.CourseCategories.AsNoTracking().OrderBy(x => x.Name).ToListAsync();
         ViewBag.Categories = new SelectList(categories, "Id", "Name", selected);
         ViewBag.NoCategories = categories.Count == 0;
     }
 
     public async Task<IActionResult> Index() =>
-        View(await db.Courses.AsNoTracking()
-            .Include(x => x.Category)
-            .Include(x => x.Assessors)
-            .OrderBy(x => x.Title)
-            .ToListAsync());
+        View(await db.Courses.AsNoTracking().Include(x => x.Category).Include(x => x.Assessors).OrderBy(x => x.Title).ToListAsync());
 
     public async Task<IActionResult> Details(int id)
     {
-        var course = await db.Courses.AsNoTracking()
-            .Include(x => x.Category)
-            .Include(x => x.Assessors)
-            .Include(x => x.Modules)
-            .FirstOrDefaultAsync(x => x.Id == id);
+        var course = await db.Courses.AsNoTracking().Include(x => x.Category).Include(x => x.Assessors).Include(x => x.Modules).FirstOrDefaultAsync(x => x.Id == id);
         return course is null ? NotFound() : View(course);
     }
 
     [HttpGet]
     public async Task<IActionResult> Delete(int id)
     {
-        var course = await db.Courses.AsNoTracking()
-            .Include(x => x.Category)
-            .Include(x => x.StudentEnrollments)
-            .FirstOrDefaultAsync(x => x.Id == id);
+        var course = await db.Courses.AsNoTracking().Include(x => x.Category).Include(x => x.StudentEnrollments).FirstOrDefaultAsync(x => x.Id == id);
         return course is null ? NotFound() : View(course);
     }
 
     [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var course = await db.Courses
-            .Include(x => x.Assessors)
-            .Include(x => x.StudentEnrollments)
-            .Include(x => x.Modules)
-            .FirstOrDefaultAsync(x => x.Id == id);
+        var course = await db.Courses.Include(x => x.Assessors).Include(x => x.StudentEnrollments).Include(x => x.Modules).FirstOrDefaultAsync(x => x.Id == id);
         if (course is null) return NotFound();
-
-        if (course.StudentEnrollments.Count > 0)
+        if (course.StudentEnrollments.Count > 0 || await db.Learners.AnyAsync(x => x.CourseId == id))
         {
-            TempData["Error"] = "This course cannot be deleted because learners are enrolled. Deactivate it instead.";
+            TempData["Error"] = "This programme is linked to learner records. Deactivate it instead.";
             return RedirectToAction(nameof(Index));
         }
 
         course.Assessors.Clear();
         db.Courses.Remove(course);
         await db.SaveChangesAsync();
-        TempData["Success"] = "Course deleted successfully.";
+        TempData["Success"] = "Programme deleted successfully.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -80,10 +61,13 @@ public class CoursesController(LesibaDbContext db) : Controller
     public async Task<IActionResult> Create(Course model)
     {
         if (!await db.CourseCategories.AnyAsync(x => x.Id == model.CourseCategoryId))
-            ModelState.AddModelError(nameof(model.CourseCategoryId), "Select a valid course category.");
+            ModelState.AddModelError(nameof(model.CourseCategoryId), "Choose a valid programme category.");
 
-        if (await db.Courses.AnyAsync(x => x.SaqaId == model.SaqaId))
-            ModelState.AddModelError(nameof(model.SaqaId), "A course with this SAQA ID already exists.");
+        if (await db.Courses.AnyAsync(x => x.ProgrammeCode == model.ProgrammeCode))
+            ModelState.AddModelError(nameof(model.ProgrammeCode), "A programme with this code already exists.");
+
+        if (model.SaqaId.HasValue && await db.Courses.AnyAsync(x => x.SaqaId == model.SaqaId))
+            ModelState.AddModelError(nameof(model.SaqaId), "A programme with this SAQA ID already exists.");
 
         if (!ModelState.IsValid)
         {
@@ -91,9 +75,10 @@ public class CoursesController(LesibaDbContext db) : Controller
             return View(model);
         }
 
+        model.ProgrammeCode = model.ProgrammeCode.Trim().ToUpperInvariant();
         db.Courses.Add(model);
         await db.SaveChangesAsync();
-        TempData["Success"] = "Course saved successfully.";
+        TempData["Success"] = "Programme saved successfully.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -101,7 +86,6 @@ public class CoursesController(LesibaDbContext db) : Controller
     {
         var model = await db.Courses.FindAsync(id);
         if (model is null) return NotFound();
-
         await LoadFormDataAsync(model.CourseCategoryId);
         return View(model);
     }
@@ -110,12 +94,14 @@ public class CoursesController(LesibaDbContext db) : Controller
     public async Task<IActionResult> Edit(int id, Course model)
     {
         if (id != model.Id) return BadRequest();
-
         if (!await db.CourseCategories.AnyAsync(x => x.Id == model.CourseCategoryId))
-            ModelState.AddModelError(nameof(model.CourseCategoryId), "Select a valid course category.");
+            ModelState.AddModelError(nameof(model.CourseCategoryId), "Choose a valid programme category.");
 
-        if (await db.Courses.AnyAsync(x => x.SaqaId == model.SaqaId && x.Id != model.Id))
-            ModelState.AddModelError(nameof(model.SaqaId), "Another course already uses this SAQA ID.");
+        if (await db.Courses.AnyAsync(x => x.ProgrammeCode == model.ProgrammeCode && x.Id != model.Id))
+            ModelState.AddModelError(nameof(model.ProgrammeCode), "Another programme already uses this code.");
+
+        if (model.SaqaId.HasValue && await db.Courses.AnyAsync(x => x.SaqaId == model.SaqaId && x.Id != model.Id))
+            ModelState.AddModelError(nameof(model.SaqaId), "Another programme already uses this SAQA ID.");
 
         if (!ModelState.IsValid)
         {
@@ -123,9 +109,10 @@ public class CoursesController(LesibaDbContext db) : Controller
             return View(model);
         }
 
+        model.ProgrammeCode = model.ProgrammeCode.Trim().ToUpperInvariant();
         db.Entry(model).State = EntityState.Modified;
         await db.SaveChangesAsync();
-        TempData["Success"] = "Course changes saved successfully.";
+        TempData["Success"] = "Programme changes saved successfully.";
         return RedirectToAction(nameof(Index));
     }
 }
