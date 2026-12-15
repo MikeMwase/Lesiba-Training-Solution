@@ -76,9 +76,12 @@ public partial class LearnerCourseCatalogue : Migration
         migrationBuilder.DropColumn(name: "ProgrammeCode", table: "Courses");
         migrationBuilder.DropColumn(name: "Credits", table: "Courses");
 
+        migrationBuilder.Sql(
+            "UPDATE [Courses] SET [SaqaId] = -[Id] WHERE [SaqaId] IS NULL;");
+
         migrationBuilder.AlterColumn<int>(
             name: "SaqaId", table: "Courses", type: "int",
-            nullable: false, defaultValue: 0,
+            nullable: false,
             oldClrType: typeof(int), oldType: "int", oldNullable: true);
 
         migrationBuilder.CreateIndex(
