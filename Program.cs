@@ -12,6 +12,7 @@ var connectionString = builder.Configuration.GetConnectionString("LesibaConnecti
     ?? throw new InvalidOperationException("Connection string 'LesibaConnection' is not configured.");
 
 builder.Services.AddDbContext<LesibaDbContext>(options => options.UseSqlServer(connectionString));
+
 builder.Services.AddIdentity<LesibaUser, IdentityRole>(options =>
 {
     options.Password.RequiredLength = 10;
@@ -35,9 +36,12 @@ builder.Services.AddDataProtection()
     .SetApplicationName("Lesiba.TrainingSolution")
     .PersistKeysToFileSystem(new DirectoryInfo(dataProtectionPath));
 
+// Match Thuto's explicit Identity cookie route configuration while retaining
+// Lesiba's MVC Account controller endpoints.
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Account/Login";
+    options.LogoutPath = "/Account/Logout";
     options.AccessDeniedPath = "/Account/AccessDenied";
     options.Cookie.Name = ".Lesiba.Identity";
     options.Cookie.HttpOnly = true;
@@ -53,8 +57,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.ForwardedHeaders =
         ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
 
-    // The host's proxy IP is not currently supplied in deployment configuration.
-    // Configure KnownProxies/KnownNetworks when MonsterASP provides its proxy ranges.
+    // Configure KnownProxies/KnownNetworks when MonsterASP supplies its proxy ranges.
     options.KnownNetworks.Clear();
     options.KnownProxies.Clear();
 });
@@ -64,7 +67,6 @@ builder.Services.AddScoped<IFileStorageService, LocalFileStorageService>();
 
 var app = builder.Build();
 
-// Must run before HTTPS redirection, authentication, and other middleware.
 app.UseForwardedHeaders();
 
 if (!app.Environment.IsDevelopment())
