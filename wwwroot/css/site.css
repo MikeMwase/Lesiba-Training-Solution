@@ -449,3 +449,75 @@ body.lmis-theme {
 .lmis-theme main .lmis-form .course-detail-panel{border-color:var(--lmis-border);background:#192f45}
 .lmis-theme main .lmis-form .card-footer{background:#192f45!important;border-color:var(--lmis-border)}
 @media(max-width:991.98px){.lmis-theme .lesiba-nav .navbar-collapse{padding:.8rem 1rem 1rem;border-top:1px solid rgba(255,255,255,.1)}}
+
+
+/* Strong, route-scoped LMIS background overrides.
+   These selectors intentionally outrank the older light form/card rules above. */
+body.lmis-theme {
+    background-color: #14283f !important;
+    color: #f1f3f5 !important;
+}
+body.lmis-theme main {
+    background-color: #14283f !important;
+    color: #f1f3f5 !important;
+}
+.lmis-theme main > .container,
+.lmis-theme main > .container-fluid {
+    background-color: transparent !important;
+}
+.lmis-theme main .card,
+.lmis-theme main .stat-card,
+.lmis-theme main .contact-card {
+    background-color: #203b55 !important;
+    color: #f1f3f5 !important;
+    border-color: #38536a !important;
+}
+.lmis-theme main .card .card-body {
+    background-color: transparent !important;
+    color: #f1f3f5 !important;
+}
+.lmis-theme main .card .card-footer {
+    background-color: #192f45 !important;
+    color: #f1f3f5 !important;
+    border-color: #38536a !important;
+}
+.lmis-theme main .lmis-form {
+    background-color: #203b55 !important;
+    color: #f1f3f5 !important;
+    border-color: #38536a !important;
+}
+.lmis-theme main .lmis-form .form-control,
+.lmis-theme main .lmis-form .form-select {
+    background-color: #172f46 !important;
+    color: #f1f3f5 !important;
+    border-color: #38536a !important;
+}
+.lmis-theme main .lmis-form .form-control::placeholder {
+    color: #91a2b1 !important;
+}
+.lmis-theme main .lmis-form .form-select option {
+    background-color: #172f46 !important;
+    color: #f1f3f5 !important;
+}
+.lmis-theme main .lmis-form .card-footer {
+    background-color: #192f45 !important;
+}
+.lmis-theme main .lmis-form .course-detail-panel {
+    background-color: #192f45 !important;
+    color: #f1f3f5 !important;
+    border-color: #38536a !important;
+}
+.lmis-theme main .bg-white,
+.lmis-theme main .bg-light {
+    background-color: #203b55 !important;
+    color: #f1f3f5 !important;
+}
+.lmis-theme main .table {
+    --bs-table-bg: #203b55;
+    --bs-table-color: #f1f3f5;
+    --bs-table-border-color: #38536a;
+}
+.lmis-theme main .table thead th {
+    background-color: #192f45 !important;
+    color: #f0d58e !important;
+}

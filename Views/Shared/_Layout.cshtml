@@ -13,9 +13,15 @@
 </head>
 @{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
     var currentArea = ViewContext.RouteData.Values["area"]?.ToString();
-    var isInternalLmis = currentArea == "Identity" ||
-        (!string.IsNullOrWhiteSpace(currentController) && !string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase));
+
+    // Only the public Home/Index landing page uses the corporate light theme.
+    // Every other MVC page and all Identity Razor Pages belong to the internal LMIS.
+    var isPublicHomePage = string.Equals(currentArea, null, StringComparison.OrdinalIgnoreCase)
+        && string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
+    var isInternalLmis = !isPublicHomePage;
 }
 <body class="@(isInternalLmis ? "lmis-theme" : "public-theme")">
 <header class="site-header" id="top">
@@ -45,7 +51,11 @@
                             <li class="nav-item"><a class="nav-link" asp-controller="Assessors" asp-action="Index">Assessors</a></li>
                             <li class="nav-item"><a class="nav-link" asp-controller="Courses" asp-action="Index">Courses</a></li>
                         }
-                        <li class="nav-item"><a class="btn btn-outline-dark btn-sm ms-lg-2" asp-area="Identity" asp-page="/Account/Logout">Sign out</a></li>
+                        <li class="nav-item ms-lg-2">
+                            <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-outline-dark btn-sm">Sign out</button>
+                            </form>
+                        </li>
                     }
                     else
                     {
