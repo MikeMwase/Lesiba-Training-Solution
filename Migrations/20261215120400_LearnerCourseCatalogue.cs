@@ -1,14 +1,9 @@
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
-using Lesiba.TrainingSolution.Data;
 
 #nullable disable
 
 namespace Lesiba.TrainingSolution.Migrations;
 
-[DbContext(typeof(LesibaDbContext))]
-[Migration("20261215120400_LearnerCourseCatalogue")]
 public partial class LearnerCourseCatalogue : Migration
 {
     protected override void Up(MigrationBuilder migrationBuilder)
