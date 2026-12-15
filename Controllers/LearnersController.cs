@@ -25,7 +25,10 @@ public class LearnersController(LesibaDbContext db, IFileStorageService storage)
 
     public async Task<IActionResult> Index(string? search)
     {
-        IQueryable<Learner> query = db.Learners.AsNoTracking().Include(x => x.EnrolledCourses);
+        IQueryable<Learner> query = db.Learners.AsNoTracking()
+            .Include(x => x.SelectedCourse)
+            .Include(x => x.EnrolledCourses);
+
         if (!string.IsNullOrWhiteSpace(search))
             query = query.Where(x => x.FirstNames.Contains(search) || x.Surname.Contains(search) || x.IdentificationNumber.Contains(search));
 

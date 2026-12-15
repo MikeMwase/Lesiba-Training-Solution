@@ -17,10 +17,13 @@
                 <tbody>
                 @foreach (var learner in Model)
                 {
+                    var programmeName = learner.SelectedCourse?.Title
+                        ?? learner.SelectedShortCourse
+                        ?? string.Join(", ", learner.EnrolledCourses.Select(c => c.Title));
                     <tr>
                         <td>@learner.FullName</td>
                         <td>@(learner.IdentificationNumber ?? "—")</td>
-                        <td>@(string.Join(", ", learner.EnrolledCourses.Select(c => c.Title)))</td>
+                        <td>@(string.IsNullOrWhiteSpace(programmeName) ? "—" : programmeName)</td>
                         <td>@learner.Status</td>
                         <td class="text-end text-nowrap">
                             <a asp-action="Details" asp-route-id="@learner.Id" class="btn btn-sm btn-outline-secondary">Open</a>
