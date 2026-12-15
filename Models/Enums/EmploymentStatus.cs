@@ -1,3 +1,9 @@
-using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 namespace Lesiba.TrainingSolution.Models.Enums;
-public enum EmploymentStatus{[Description("Employed")]Employed=1,[Description("Unemployed, looking for work")]Unemployed=2,[Description("Not working – Student/Scholar")]Student=6,[Description("Not working – Disabled Person")]Disabled=8}
+public enum EmploymentStatus
+{
+    [Display(Name = "Employed")] Employed = 1,
+    [Display(Name = "Unemployed and looking for work")] Unemployed = 2,
+    [Display(Name = "Not working – Student / Scholar")] Student = 6,
+    [Display(Name = "Not working – Person with a disability")] Disabled = 8
+}
