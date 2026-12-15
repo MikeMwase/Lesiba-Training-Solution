@@ -1,3 +1,14 @@
-using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 namespace Lesiba.TrainingSolution.Models.Enums;
-public enum ProvinceCode{[Description("Eastern Cape")]EasternCape,[Description("Free State")]FreeState,[Description("Gauteng")]Gauteng,[Description("KwaZulu-Natal")]KwaZuluNatal,[Description("Limpopo")]Limpopo,[Description("Mpumalanga")]Mpumalanga,[Description("Northern Cape")]NorthernCape,[Description("North West")]NorthWest,[Description("Western Cape")]WesternCape}
+public enum ProvinceCode
+{
+    [Display(Name = "Eastern Cape")] EasternCape,
+    [Display(Name = "Free State")] FreeState,
+    [Display(Name = "Gauteng")] Gauteng,
+    [Display(Name = "KwaZulu-Natal")] KwaZuluNatal,
+    [Display(Name = "Limpopo")] Limpopo,
+    [Display(Name = "Mpumalanga")] Mpumalanga,
+    [Display(Name = "Northern Cape")] NorthernCape,
+    [Display(Name = "North West")] NorthWest,
+    [Display(Name = "Western Cape")] WesternCape
+}
