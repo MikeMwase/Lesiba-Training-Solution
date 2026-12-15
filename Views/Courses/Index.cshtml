@@ -30,7 +30,7 @@
                 <thead>
                     <tr>
                         <th>Programme</th><th>Programme Code</th><th>SAQA ID</th><th>NQF</th><th>Credits</th><th>Category</th>
-                        <th>Programme type</th><th>Fee</th><th class="text-end">Actions</th>
+                        <th>Programme type</th><th class="text-end">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -44,7 +44,6 @@
                             <td>@course.Credits</td>
                             <td>@course.Category?.Name</td>
                             <td>@course.ProgramType</td>
-                            <td>@course.Price.ToString("C")</td>
                             <td class="text-end text-nowrap">
                                 <a asp-action="Details" asp-route-id="@course.Id" class="btn btn-sm btn-outline-secondary">Details</a>
                                 <a asp-action="Edit" asp-route-id="@course.Id" class="btn btn-sm btn-outline-primary">Edit</a>
@@ -54,7 +53,7 @@
                     }
                     @if (!Model.Any())
                     {
-                        <tr><td colspan="9" class="text-center text-muted p-4">No courses have been added yet.</td></tr>
+                        <tr><td colspan="8" class="text-center text-muted p-4">No courses have been added yet.</td></tr>
                     }
                 </tbody>
             </table>

@@ -117,11 +117,10 @@ public static class DbInitializer
                     NqfLevel = item.Nqf,
                     Credits = item.Credits,
                     SaqaId = null,
-                    Price = 0m,
                     CourseCategoryId = category.Id,
                     ProgramType = "Skills Programme",
                     Status = "Active",
-                    Description = "QCTO skills programme. Configure the course fee before invoicing."
+                    Description = "QCTO skills programme."
                 });
             }
             else

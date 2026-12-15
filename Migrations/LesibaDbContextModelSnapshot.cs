@@ -217,9 +217,6 @@ namespace Lesiba.TrainingSolution.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
-                    b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
-
                     b.Property<string>("ProgramType")
                         .IsRequired()
                         .HasMaxLength(30)

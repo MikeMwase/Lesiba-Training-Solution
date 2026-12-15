@@ -22,8 +22,6 @@ public class Course
     [Range(0, 10000), Display(Name = "Credits")]
     public int Credits { get; set; }
 
-    [Required, Column(TypeName = "decimal(18,2)"), Display(Name = "Course Fee (R)")]
-    public decimal Price { get; set; }
 
     [Required, Display(Name = "Programme Category")]
     public int CourseCategoryId { get; set; }
