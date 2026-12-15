@@ -13,8 +13,8 @@ public sealed class SmtpEmailSender(IConfiguration configuration, ILogger<SmtpEm
 {
     public async Task SendEmailAsync(string email, string subject, string htmlMessage)
     {
-        var host = configuration["Email:SmtpHost"];
-        var fromAddress = configuration["Email:FromAddress"];
+        var host = configuration["Email:SmtpHost"] ?? "smtp.gmail.com";
+        var fromAddress = configuration["Email:FromAddress"] ?? "enquiriesthutotraining@gmail.com";
         var fromName = configuration["Email:FromName"] ?? "Lesiba Training Solution";
 
         if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(fromAddress))
@@ -29,7 +29,7 @@ public sealed class SmtpEmailSender(IConfiguration configuration, ILogger<SmtpEm
             : 587;
 
         var enableSsl = !bool.TryParse(configuration["Email:EnableSsl"], out var ssl) || ssl;
-        var username = configuration["Email:Username"];
+        var username = configuration["Email:Username"] ?? "enquiriesthutotraining@gmail.com";
         var password = configuration["Email:Password"];
 
         using var message = new MailMessage
