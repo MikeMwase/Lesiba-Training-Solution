@@ -9,7 +9,7 @@
     <p class="eyebrow">LEARNER MANAGEMENT</p>
     <h1>Edit learner record</h1>
     <p class="form-intro">Enter the learner's personal, contact and training information. Fields marked * are required.</p>
-    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="card border-0 shadow-sm mt-4">
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="card lmis-form mt-4">
         <input type="hidden" asp-for="Id" />
         <div class="card-body p-4 p-lg-5">
             <div asp-validation-summary="All" class="text-danger mb-3"></div>
