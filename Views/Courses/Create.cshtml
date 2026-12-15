@@ -8,7 +8,7 @@
     <h1>Add a training programme</h1>
     <p class="form-intro">Maintain the official programme details used throughout learner registration.</p>
     @if (noCategories) { <div class="alert alert-warning">Create a programme category before adding a programme. <a asp-controller="CourseCategories" asp-action="Create">Add category</a>.</div> }
-    <form asp-action="Create" method="post" class="card border-0 shadow-sm mt-4">
+    <form asp-action="Create" method="post" class="card lmis-form mt-4">
         
         <div class="card-body p-4 p-lg-5">
             <div asp-validation-summary="All" class="text-danger mb-3"></div>
