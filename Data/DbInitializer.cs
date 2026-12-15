@@ -61,6 +61,7 @@ public static class DbInitializer
         }
 
         await Step("Roles", () => SeedRolesAsync(roleManager));
+        await Step("QCTO course catalogue", () => SeedQctoCoursesAsync(context));
 
         var resetPasswords = string.Equals(
             configuration["Seed:ResetPasswords"], "true", StringComparison.OrdinalIgnoreCase);
