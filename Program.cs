@@ -42,8 +42,7 @@ builder.Services.AddDataProtection()
     .SetApplicationName("Lesiba.TrainingSolution")
     .PersistKeysToFileSystem(new DirectoryInfo(dataProtectionPath));
 
-// Match Thuto's explicit Identity cookie route configuration while retaining
-// Lesiba's MVC Account controller endpoints.
+// Route all authentication endpoints through ASP.NET Core Identity Razor Pages.
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Identity/Account/Login";
