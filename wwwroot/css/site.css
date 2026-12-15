@@ -521,3 +521,18 @@ body.lmis-theme main {
     background-color: #192f45 !important;
     color: #f0d58e !important;
 }
+
+
+/* Public landing-page imagery now reflects Lesiba's agricultural programme focus. */
+.public-theme .hero-image {
+    background-image: url("https://cdn.sanity.io/images/71jmx9y3/production/0cba06ad1ad79e85ae7a6c0af8196976f0b3853e-2700x1800.jpg?auto=format&fit=max&q=85&w=2200");
+    background-position: center 48%;
+}
+.programme-card img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+}
+@media (max-width: 575.98px) {
+    .programme-card img { height: 220px; }
+}
